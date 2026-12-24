@@ -1,0 +1,9 @@
+private/
+.venv/
+__pycache__/
+.pytest_cache/
+policy_desk/data/chroma/
+results/audit.jsonl
+results/traces.jsonl
+results/saved_checks.json
+results/spend.jsonl

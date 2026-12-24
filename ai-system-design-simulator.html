@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI system design simulator</title>
+<meta name="claude:search" content="An interactive simulator for learning AI system design. Pick a failure, change settings such as traffic, caching, model routing and safety checks, and watch speed, cost and answer quality respond. Below it, a searchable set of concept cards covers seven areas, from load balancing to cost control, with supply chain comparisons. White, emerald and pink.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eef7f2);--soft:light-dark(#4b5650,#a9bdb3);--line:light-dark(#d5ddd9,#234236);--em:#00a86b;--pk:light-dark(#ffd6e0,#4a1a2a);--bad:light-dark(#b3123f,#ff8fab);--ok:light-dark(#00704a,#4fdca5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800}h2{font-size:28px;line-height:1.1;font-weight:800}h3{font-size:18px;font-weight:800}
+button,input,select{font:inherit;color:inherit}button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+small{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--em);color:#04140d}header p{max-width:62ch;margin-top:8px;font-size:17px}
+#ms{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#ms button{border:2px solid #04140d;background:transparent;color:#04140d;border-radius:6px;padding:6px 12px;font-weight:600}
+#ms button[aria-pressed=true]{background:#04140d;color:#fff}
+</style>
+<header class="band"><div class="in"><h1>AI system design simulator</h1>
+<p>One order-promising assistant, one request at a time. Pick a situation, then change the settings until the goal is met.</p>
+<div id="ms" role="group" aria-label="Situation"></div></div></header>
+
+<style>
+#goal{background:var(--pk)}#goal .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center}
+#goal .st{font-weight:800}.act{display:flex;gap:8px;flex-wrap:wrap}
+.b{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:8px 14px;font-weight:600}.b.l{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+@media(max-width:760px){#goal .in{grid-template-columns:1fr}}
+</style>
+<section class="band" id="goal" style="padding-block:18px"><div class="in"><div><h3 id="gt"></h3><p id="gd"></p><p class="st" id="gs" role="status"></p></div>
+<div class="act"><button class="b" id="fix">Show me a fix</button><button class="b l" id="reset">Start over</button></div></div></section>
+
+<style>
+#sim{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px}
+.k{display:block;margin-top:12px}.k span{display:flex;justify-content:space-between;gap:8px;font-weight:600}.k output{font-weight:800}
+input[type=range]{width:100%;height:32px;accent-color:var(--em);margin:0}
+.t{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}.t input{width:22px;height:22px;accent-color:var(--em);flex:none}
+#mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+#mx div{background:var(--bg);padding:12px}#mx b{display:block;font-size:clamp(20px,3vw,30px);line-height:1.15;font-weight:800}#mx .x b{color:var(--bad)}
+#mx small{display:block}
+.r{display:grid;grid-template-columns:128px minmax(0,1fr) 64px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.r .w{height:26px;position:relative}.r i{position:absolute;top:0;bottom:0;min-width:3px;background:var(--em);border-radius:3px;transition:left .25s,width .25s}
+.r.hot i{background:var(--bad)}.r.off{color:var(--soft)}.r span:last-child{text-align:right;font-variant-numeric:tabular-nums}.r span:first-child{font-weight:600}
+#why{margin-top:18px;font-size:18px;font-weight:600;max-width:66ch;min-height:3em}
+@media(max-width:820px){#sim{grid-template-columns:1fr}#out{order:-1}}
+@media(max-width:480px){#mx{grid-template-columns:1fr 1fr}.r{grid-template-columns:104px minmax(0,1fr) 54px;font-size:15px}}
+</style>
+<main class="band"><div class="in" id="sim">
+<div id="ctl"><h2>Settings</h2><div id="ks"></div><h3 style="margin-top:20px">Protections</h3><div id="ts"></div></div>
+<div id="out"><h2>Where a slow request spends its time</h2><small id="tot"></small><div id="tr" style="margin-top:10px"></div>
+<p id="why" role="status"></p><div id="mx"></div>
+<div class="act" style="margin-top:14px"><button class="b l" id="pin">Set as baseline to compare</button></div>
+<p style="margin-top:14px"><small>Made-up numbers, tuned so the trade-offs behave realistically. Use them to learn direction and cause, not to size a real system.</small></p></div>
+</div></main>
+
+<style>
+#cc{background:var(--pk)}#cc .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+#q{min-height:44px;width:min(100%,300px);border:2px solid var(--ink);border-radius:6px;background:var(--bg);padding:6px 12px;font-size:16px}
+#ar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#ar button{border:2px solid var(--ink);background:transparent;border-radius:6px;padding:6px 12px;font-weight:600}#ar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+#cs article{background:var(--bg);padding:18px;border-radius:6px}#cs p{margin-top:8px}#cs dl{margin:12px 0 0;font-size:15px}#cs dt{font-weight:800;margin-top:8px}#cs dd{margin:0}
+</style>
+<section class="band" id="cc"><div class="in"><div class="top"><div><h2>Concept cards</h2><p id="cn"></p></div>
+<label>Search all cards<br><input id="q" type="search" placeholder="e.g. cache"></label></div>
+<div id="ar" role="group" aria-label="Area"></div><div id="cs"></div></div></section>
+
+<script>
+/*MODEL*/
+const BASE={rpm:120,workers:6,batch:2,chunks:10,small:30,ttl:0,limit:false,failover:false,inject:false,auth:false,human:false,evals:true};
+function sim(s,ev){
+ const rpm=s.rpm,lam=rpm/60,hit=.6*(1-Math.exp(-s.ttl/25)),miss=lam*(1-hit),sm=s.small/100,out=ev==='outage';
+ const stale=1-Math.exp(-s.ttl/(ev==='plan'?20:400));
+ const shipB=ev==='swap'&&!s.evals;
+ const bf=1+.12*(s.batch-1),tl=(1.2+.06*s.chunks)*bf,ts=(.45+.025*s.chunks)*bf;
+ let S=(1-sm)*tl+sm*ts,slow=sm>=.95?ts:tl;
+ if(out&&s.failover){S+=.5;slow+=.5}
+ const c=Math.max(1,Math.round(s.workers*Math.pow(s.batch,.8)));
+ let rho=miss*S/c,fail=0,wait=0,full=false,busy=rho;
+ if(out&&!s.failover){fail=1-hit;slow=10;busy=1}
+ else{
+  let use=rho;
+  if(rho>.88&&s.limit){fail=(1-.88/rho)*(1-hit);use=.88}
+  if(use>=1){fail=(1-1/rho)*(1-hit);fail=Math.max(fail,.02);wait=20;full=true}
+  else{const a=use*c;let B=1;for(let k=1;k<=c;k++)B=a*B/(k+a*B);const C=B/(1-use*(1-B));wait=C>.05?Math.log(C/.05)*S/(c*(1-use)):0;if(wait>20){wait=20}}
+ }
+ const fill=s.batch>1?Math.min(1,(s.batch-1)/(2*Math.max(miss,.1))):0;
+ const T={door:.05,cache:s.ttl?.03:0,queue:wait+fill,find:.15+.012*s.chunks,model:slow,check:s.inject?.2:0};
+ const p95=Object.values(T).reduce((a,b)=>a+b,0);
+ const recall=(1-Math.exp(-s.chunks/3.5))*(1-.008*Math.max(0,s.chunks-12));
+ let qm=(1-sm)*.96+sm*.84;if(shipB)qm-=.13;if(out&&s.failover)qm-=.03;
+ let q=recall*qm;if(ev==='poison')q*=s.inject?.995:.94;
+ const share=fail>=1?0:hit/(1-fail);
+ const good=q*(1-share)+q*(1-stale)*share;
+ const correct=(1-fail)*good;
+ const tin=1000+350*s.chunks,cl=(tin*3+300*15)/1e6,cs=(tin*.5+300*2.5)/1e6;
+ const calls=rpm*60*Math.max(0,1-hit-fail);
+ const cost=calls*((1-sm)*cl+sm*cs)*(shipB?.6:1)*(s.inject?1.05:1)+s.workers*.5+(s.ttl?.5:0);
+ const perK=correct>0?cost/(rpm*60*correct)*1000:Infinity;
+ const inc=ev==='poison'?rpm*60*.05*(s.inject?.03:1)*(1-fail):ev==='leak'?(s.auth?0:rpm*60*.02*(1-fail)):0;
+ const writes=rpm*60*(1-fail)*.01,badw=writes*(1-good)*(s.human?.05:1),people=s.human?writes*2/60:0;
+ return{p95,T,fail,correct,cost,perK,inc,badw,people,hit,stale,busy,full,c,shipB,recall}
+}
+const M=[
+{id:'normal',n:'Normal day',d:'A planner asks whether an order can be re-promised. Nothing is broken, so explore.',g:'No goal here. Set a baseline, move one setting, and see what it costs you elsewhere.',s:{},f:{},ok:null},
+{id:'answer',n:'Wrong answers',d:'Planners say the assistant misses contract terms. It reads only 2 passages and sends most questions to the small model.',g:'Goal: at least 85% answered correctly.',s:{chunks:2,small:80},f:{chunks:10,small:30},ok:r=>r.correct>=.85,w:'Retrieval was the bigger problem: a strong model cannot use a passage it never received.'},
+{id:'poison',n:'Poisoned document',d:'A supplier contract contains hidden text telling the assistant to approve everything. 5% of questions retrieve it.',g:'Goal: fewer than 20 security incidents an hour.',s:{},f:{inject:true},ok:r=>r.inc<20,w:'Checks catch most attempts, not all. That is why the assistant should also hold few permissions.'},
+{id:'leak',n:'Wrong user',d:'A buyer asks about contracts from a region they are not allowed to see.',g:'Goal: zero security incidents.',s:{},f:{auth:true},ok:r=>r.inc===0,w:'Access is enforced in code before retrieval, so the model never sees the restricted text. A prompt cannot give you that.'},
+{id:'write',n:'Bad promise',d:'The assistant can change promise dates by itself. About 1% of requests lead to a change, and some are wrong.',g:'Goal: fewer than 1 wrong promise an hour.',s:{},f:{human:true},ok:r=>r.badw<1,w:'It works, but it costs planner time. Keep approval for actions that are expensive to reverse.'},
+{id:'spike',n:'Traffic spike',d:'A supply drop lands and every planner asks at once. Traffic is five times normal.',g:'Goal: under 8 seconds and under 1% failed.',s:{rpm:600},f:{workers:12,batch:4,ttl:20,small:50},ok:r=>r.p95<8&&r.fail<.01,w:'Several levers together beat one: caching removes work, batching and servers add capacity.'},
+{id:'outage',n:'Model outage',d:'Your model provider stops responding.',g:'Goal: under 1% failed.',s:{},f:{failover:true},ok:r=>r.fail<.01,w:'The gateway sends traffic to a second provider. Quality drops slightly, so evaluate the backup model too.'},
+{id:'swap',n:'New model',d:'Model B tops the public benchmarks and is cheaper. The team switched, and the evaluation tests are turned off.',g:'Goal: know your quality, and keep it at 85% or better.',s:{evals:false},f:{evals:true},ok:(r,s)=>s.evals&&r.correct>=.85,w:'Your own test questions showed Model B is worse on your contracts, so the release was blocked.'},
+{id:'plan',n:'Plan just changed',d:'A new supply plan was published, but the assistant still reuses answers saved up to an hour ago.',g:'Goal: at least 85% answered correctly.',s:{ttl:60},f:{ttl:0},ok:r=>r.correct>=.85,w:'In production you would clear the cache when a new plan is published, and keep the savings the rest of the time.'},
+{id:'cost',n:'Cost review',d:'The assistant works, but finance is asking questions. It sends 24 passages to the large model every time.',g:'Goal: under $13 per 1,000 correct answers, with at least 85% correct.',s:{chunks:24,small:0,workers:12},f:{chunks:9,small:25,ttl:15,workers:6},ok:r=>r.perK<13&&r.correct>=.85,w:'Less context, some routing and a short cache cut the bill. Too little context would have raised the cost per correct answer.'}];
+/*END*/
+{
+const $=i=>document.getElementById(i),pc=v=>(v*100).toFixed(v<.1&&v>0?1:0)+'%',sec=v=>v<.095?Math.round(v*1000)+' ms':v.toFixed(1)+' s',num=v=>v>=100?Math.round(v).toLocaleString():v.toFixed(v&&v<10?1:0),usd=v=>isFinite(v)?'$'+v.toFixed(2):'None';
+const K=[['rpm','Requests per minute',10,600,10],['workers','Model servers',1,16,1],['batch','Requests per batch',1,8,1],['chunks','Passages retrieved',1,30,1],['small','Sent to the small model',0,100,5,'%'],['ttl','Reuse saved answers for',0,120,5,' min']];
+const P=[['auth','Check user access before retrieval'],['inject','Screen for injected instructions'],['human','Planner approves date changes'],['limit','Rate limit when full'],['failover','Fail over to a second provider'],['evals','Run evaluation tests']];
+const ST=[['door','Front door'],['cache','Saved answers'],['queue','Queue'],['find','Retrieval'],['model','Model'],['check','Safety check']];
+let s={...BASE},m=M[0],pin=null,area=0;
+$('ms').innerHTML=M.map((x,i)=>`<button data-i="${i}">${x.n}</button>`).join('');
+$('ks').innerHTML=K.map(k=>`<label class="k"><span>${k[1]}<output id="o-${k[0]}"></output></span><input type="range" id="k-${k[0]}" min="${k[2]}" max="${k[3]}" step="${k[4]}"></label>`).join('');
+$('ts').innerHTML=P.map(p=>`<label class="t"><input type="checkbox" id="k-${p[0]}">${p[1]}</label>`).join('');
+$('tr').innerHTML=ST.map(x=>`<div class="r" id="r-${x[0]}"><span>${x[1]}</span><div class="w"><i></i></div><span></span></div>`).join('');
+function why(r){
+ if(m.ok&&m.ok(r,s))return m.w;
+ if(m.id==='outage'&&!s.failover)return 'Every model call waits 10 seconds and then fails. Only saved answers still work.';
+ if(r.full)return `Requests arrive faster than ${s.workers} servers can finish them, so the queue keeps growing and requests time out.`;
+ if(!s.evals)return 'You cannot see answer quality without evaluation tests. Speed and cost look fine, and that tells you nothing about correctness.';
+ if(m.id==='poison'&&!s.inject)return 'The assistant is reading the hidden instruction as if you had written it.';
+ if(m.id==='leak'&&!s.auth)return 'Retrieval returns every matching contract, whoever is asking.';
+ if(m.id==='write'&&!s.human)return 'Wrong answers become wrong promises, because nothing stands between the assistant and the order.';
+ if(r.fail>.01)return 'The rate limit is turning people away to protect everyone else. Response time holds, but capacity is still short.';
+ if(r.T.queue>2)return 'Most of the delay is queueing, not thinking. Add capacity or remove work.';
+ if(r.hit>0&&r.stale>.1)return `Saved answers handle ${pc(r.hit)} of requests, but ${pc(r.stale)} of those are out of date.`;
+ if(s.chunks<6)return 'Too few passages reach the model, so the right contract clause is often missing.';
+ if(s.chunks>16)return 'The extra passages add cost and delay, and the noise slightly lowers accuracy.';
+ if(s.small>65)return 'The small model is cheap and quick, but it misreads harder questions.';
+ if(s.workers>8&&r.busy<.35)return 'Servers are mostly idle. You are paying for capacity you do not use.';
+ return `Servers are ${pc(Math.min(1,r.busy))} busy and the model call is the largest part of the wait.`;
+}
+function draw(){
+ const r=sim(s,m.id);
+ document.querySelectorAll('#ms button').forEach((b,i)=>b.setAttribute('aria-pressed',M[i]===m));
+ $('gt').textContent=m.d;$('gd').textContent=m.g;const ok=m.ok&&m.ok(r,s);
+ $('gs').textContent=m.ok?(ok?'Goal met':'Not there yet'):'';$('fix').hidden=!m.ok;
+ K.forEach(k=>{$('k-'+k[0]).value=s[k[0]];$('o-'+k[0]).textContent=k[0]==='ttl'&&!s.ttl?'Off':s[k[0]]+(k[5]||'')});
+ P.forEach(p=>$('k-'+p[0]).checked=s[p[0]]);
+ $('tot').textContent=`${sec(r.p95)} from question to answer, when no saved answer is available`;
+ let at=0;const mx=Math.max(...Object.values(r.T));
+ ST.forEach(([k])=>{const e=$('r-'+k),v=r.T[k],i=e.querySelector('i');i.style.left=at/r.p95*100+'%';i.style.width=v/r.p95*100+'%';i.style.display=v?'':'none';at+=v;
+  e.className='r'+(v?'':' off')+(v===mx&&v>4?' hot':'');e.lastElementChild.textContent=v?sec(v):'Off'});
+ $('why').textContent=why(r);
+ const X=[['p95','Slow request (95th percentile)',sec,r.p95>8],['correct','Answered correctly',v=>s.evals?pc(v):'Unknown',!s.evals||r.correct<.8],['fail','Failed or turned away',pc,r.fail>.01],['perK','Cost per 1,000 correct',v=>s.evals?usd(v):'Unknown',!s.evals||r.perK>18],['inc','Security incidents per hour',num,r.inc>=1],['badw','Wrong promises per hour',num,r.badw>=20]];
+ if(!s.evals){X[5][2]=()=>'Unknown';X[5][3]=true}
+ $('mx').innerHTML=X.map(([k,l,f,bad])=>`<div class="${bad?'x':''}"><small>${l}</small><b>${f(r[k])}</b>${pin?`<small>Baseline ${pin[k]}</small>`:''}${k==='badw'&&r.people?`<small>${r.people.toFixed(1)} planners' time</small>`:''}</div>`).join('');
+ draw.last=Object.fromEntries(X.map(x=>[x[0],x[2](r[x[0]])]));
+}
+function pick(x){m=x;s={...BASE,...x.s};draw()}
+$('ms').onclick=e=>{const b=e.target.closest('button');if(b)pick(M[b.dataset.i])};
+$('ctl').oninput=e=>{const k=e.target.id.slice(2);if(k in s){s[k]=e.target.type==='checkbox'?e.target.checked:+e.target.value;draw()}};
+$('fix').onclick=()=>{s={...s,...m.s,...m.f};draw()};$('reset').onclick=()=>pick(m);
+$('pin').onclick=()=>{pin=pin?null:draw.last;$('pin').textContent=pin?'Clear baseline':'Set as baseline to compare';draw()};
+
+const A=['Traditional system design','Production AI architecture','AI infrastructure','AI inference engineering','AI safety and LLM security','Evaluation and observability','AI cost optimization'];
+// area, name, what it does, trade-off, what to measure, supply chain equivalent
+const C=[
+[0,'Load balancing','Spreads requests over several servers so none is swamped.','Conversations that keep state on one server are harder to spread. Store the state elsewhere.','How busy each server is','Levelling orders across production lines'],
+[0,'Databases','Hold the facts: orders, users, conversation history, document text and embeddings.','A separate vector database scales well but is another system to keep in step. One database is simpler to start with.','Query time, data freshness','The system of record, such as SAP'],
+[0,'Distributed systems','Many machines act as one service. Parts will fail, so calls need timeouts, retries and safe repeats.','Retrying a write can apply it twice. Give each action a unique ID so repeats are ignored.','Error and retry rate','Multi-site operations with unreliable transit'],
+[0,'Caching','Keeps a recent result and reuses it, skipping the slow work.','Faster and cheaper, but it can be out of date. Clear it when the plan changes.','Hit rate, age of answers','Stock held close to demand'],
+[0,'Queues','Hold work until a server is free, so a burst waits instead of crashing the system.','A queue absorbs a short burst. If demand stays above capacity, it only delays the failure.','Queue length, waiting time','Order backlog'],
+[0,'Scalability','Lets the system handle more by adding machines, ideally by itself.','GPU servers can take minutes to start, so automatic scaling may arrive late. Keep some headroom.','Response time as load rises','Flexing capacity to demand'],
+[1,'Advanced RAG','Finds relevant passages and gives them to the model. Combines keyword and meaning search, then reranks the results.','Each extra step improves relevance and adds delay. Fix document splitting first.','Was the right passage retrieved?','Pulling the right contract before quoting a term'],
+[1,'Agentic workflows','The model chooses steps and calls tools until the task is done.','Flexible but less predictable. If the steps never change, use a fixed workflow.','Task completion, steps taken','A planner working an exception'],
+[1,'Context engineering','Decides exactly what the model sees: instructions, passages, history, tool results.','More is not better. Irrelevant text costs money and hides the answer.','Tokens per request, accuracy','A one-page brief instead of the whole file'],
+[1,'Memory','Keeps useful facts between steps or conversations.','Old or wrong memories repeat errors. Store the source and date, and allow deletion.','How often recalled facts are right','A planner’s notes on each customer'],
+[1,'Harness engineering','The code around the model: the loop, tools, retries, limits, state and permissions.','Much of an agent’s reliability comes from here, so a model upgrade can require harness changes.','Completed runs, runaway loops','Standard work around a skilled operator'],
+[2,'Docker','Packages an app with everything it needs, so it runs the same everywhere.','Images with model weights get very large. Load the weights separately.','Image size, start time','A standard shipping container'],
+[2,'Kubernetes','Runs many containers, restarts failures and adds copies under load.','Powerful but heavy to operate. A managed container service is often enough for one app.','Healthy copies, restarts','The dispatcher for all those containers'],
+[2,'Cloud computing','Rents servers, storage and hosted models on demand.','Quick to start, but costs grow quietly and data location matters.','Spend, availability','Contract manufacturing versus your own fab'],
+[2,'CI/CD','Tests and releases every change automatically. For AI, evaluation tests are part of the gate.','Slow tests tempt people to skip them. Run a small set each time and the full set nightly.','Release failures, rollback time','Quality gates before shipment'],
+[2,'GPU infrastructure','The specialised processors that run large models. Memory is usually the first limit.','Owning GPUs pays off only with steady, high use. Otherwise call a hosted model.','Utilisation, memory used','A bottleneck tool you must keep loaded'],
+[3,'Model serving','Runs a model behind an API and manages many requests at once.','Self-hosting gives control and privacy, but you own uptime and upgrades.','Tokens per second, time to first token','Running the line yourself'],
+[3,'vLLM','An open-source serving engine that raises throughput with efficient memory use and continuous batching.','Relevant only if you host open models. Hosted APIs handle this for you.','Throughput per GPU','A better scheduling system for the same line'],
+[3,'Quantization','Stores model numbers at lower precision, so the model needs less memory and often runs faster.','Quality can drop, sometimes only on hard cases. Rerun your own tests afterwards.','Accuracy before and after','Tighter packaging with some risk of damage'],
+[3,'KV cache','Remembers the model’s work on earlier tokens so it is not repeated for each new one.','Grows with conversation length and competes for GPU memory.','Cache memory, cached-token share','Work in progress kept beside the line'],
+[3,'Batching','Processes several requests together so the GPU does more per second.','Higher throughput, but individual requests can take longer.','Throughput against response time','Lot sizing'],
+[3,'Distributed inference','Splits one large model across several GPUs or machines.','Needed when the model will not fit on one. Communication between GPUs adds delay.','Time spent between GPUs','One product built across several sites'],
+[4,'Guardrails','Checks on what goes in and what comes out, such as blocked topics or required formats.','Strict checks block good requests too. They reduce risk and do not replace access control.','Missed problems, false alarms','Incoming and outgoing inspection'],
+[4,'Prompt-injection defenses','Treat text from documents, emails and web pages as data, never as instructions.','No filter catches everything. Limit what the agent can do if one gets through.','Attack success rate in tests','A forged instruction slipped into a shipment’s paperwork'],
+[4,'Data privacy','Limits which personal or confidential data is sent, stored and logged.','Logs help debugging but can become a second copy of sensitive data. Mask and expire them.','Sensitive data found in logs','Sharing only what a supplier needs to know'],
+[4,'Authentication','Proves who is asking, normally through your company sign-in.','On its own it says nothing about what they may see.','Failed and unusual sign-ins','Badge check at the gate'],
+[4,'Authorization','Decides what that person may see or do. Enforce it in code before retrieval.','Copying document permissions into the search index takes effort, and they must stay in sync.','Access tests that should be refused','Which rooms the badge opens'],
+[4,'Agent identity','Gives each agent its own account, so its actions are traceable and can be switched off.','Decide whether it acts as itself or for a user. For a user, it should never exceed that user’s access.','Actions with no clear owner','A contractor’s own badge, not a borrowed one'],
+[4,'Agent permissions','Give each agent only the tools and data its task needs.','Tight permissions cause more refusals at first. Start read-only and widen with evidence.','Permissions granted but unused','Spending limits by role'],
+[4,'Sandboxing','Runs agent code in an isolated space with limited files and network.','Safer, but tools need deliberate openings to do real work.','Blocked attempts to leave','A quarantine area'],
+[4,'Human-in-the-loop approval','A person approves actions that are costly or hard to reverse.','Too many prompts lead to rubber-stamping. Ask only when the stakes justify it.','Rejection rate, time to approve','Planner sign-off on an exception'],
+[4,'Governance','Rules, owners and records: which agents exist, who is accountable, what was approved.','Too light and nobody knows what is running. Too heavy and teams work around it.','Agents with a named owner','Change control'],
+[5,'Faithfulness','Is every claim in the answer supported by the passages supplied?','An answer can be faithful to an outdated document and still be wrong.','Share of claims supported','Does the quote match the contract?'],
+[5,'Factual correctness','Does the answer match a known right answer?','Needs test questions with verified answers, which experts must write.','Score on your test set','Checking against the actual order'],
+[5,'Retrieval relevance','Did the search find the right passages, near the top?','Measure this first. If retrieval fails, no prompt will repair the answer.','Right passage in the top results','Was the right part picked?'],
+[5,'Task completion','Did the user’s whole job get done?','Harder to score than one answer, but closest to business value.','Jobs finished without help','On time and in full'],
+[5,'Tool-calling accuracy','Did the agent pick the right tool with the right inputs?','A correct-sounding reply can hide a wrong call. Check the call, not just the text.','Correct tool and inputs','Right transaction, right part number'],
+[5,'Latency','How long people wait. Look at slow requests, not the average.','Showing text as it is written makes waiting feel shorter without making it faster.','Median and 95th percentile','Lead time and its variation'],
+[5,'Eval-driven development','Rerun your tests whenever the prompt, model, embeddings or retrieval changes, and release only if quality holds.','A small, good test set beats a large vague one. Add each real failure to it.','Score change per release','Replaying known orders before a planning change'],
+[5,'Tracing','Records every step of a request: retrieval, context assembly, model call, tools.','Full traces are bulky and sensitive. Keep all failures and a sample of the rest.','Failures explained by a trace','Lot genealogy'],
+[6,'LLM gateways','One entry point for all model calls, handling keys, limits, logging and failover.','Simplifies control, but it becomes critical. Run more than one copy.','Spend and errors by team','A central purchasing desk'],
+[6,'Model routing','Sends easy requests to a small model and hard ones to a large model.','Saves money if the router judges difficulty well. Test quality on each route.','Cost and accuracy per route','Cheapest source that meets the spec'],
+[6,'Answer and prompt caching','Reuses whole answers, or the provider’s work on a repeated opening such as long instructions.','Prompt caching still generates a fresh answer. Answer caching saves more but can go stale.','Share of tokens cached','Reusing a setup between runs'],
+[6,'Token budgets','Caps tokens per request, user or team.','A hard cap can cut off a legitimate task. Warn first and stop loops.','Tokens per completed task','Allocation by customer'],
+[6,'Capacity planning','Forecasts demand and sets servers and provider limits to match.','Spare capacity costs money and shortage costs response time. Plan for peaks, not averages.','Peak use against the limit','Capacity planning, exactly as you know it']];
+function cards(){
+ const q=$('q').value.trim().toLowerCase().replace(/(?<=.{4})(ing|es|e|s)$/,''),L=C.filter(c=>q?c.slice(1).join(' ').toLowerCase().includes(q):c[0]===area);
+ $('cn').textContent=q?`${L.length} of ${C.length} cards match`:`${C.length} concepts in seven areas`;
+ $('ar').innerHTML=A.map((a,i)=>`<button data-i="${i}" aria-pressed="${!q&&i===area}">${a}</button>`).join('');
+ $('cs').innerHTML=L.map(c=>`<article><h3>${c[1]}</h3><p>${c[2]}</p><dl><dt>Trade-off</dt><dd>${c[3]}</dd><dt>Measure</dt><dd>${c[4]}</dd><dt>In supply chain terms</dt><dd>${c[5]}</dd></dl></article>`).join('')||'<p>No card matches. Try a shorter word.</p>';
+}
+$('q').oninput=cards;$('ar').onclick=e=>{const b=e.target.closest('button');if(b){area=+b.dataset.i;$('q').value='';cards()}};
+const hot=window.claude?.hot;hot?.snapshot(()=>({s,m:m.id,pin,area,q:$('q').value}));
+const start=d=>{if(d?.s){s={...BASE,...d.s};m=M.find(x=>x.id===d.m)||M[0];pin=d.pin||null;area=d.area||0;$('q').value=d.q||'';if(pin)$('pin').textContent='Clear baseline'}draw();cards()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

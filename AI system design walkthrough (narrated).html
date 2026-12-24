@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI system design: the full story</title>
+<meta name="claude:search" content="A narrated, step-by-step walkthrough of production AI system design. It follows one order-promising question through access checks, caching, retrieval, an agent, a model gateway, quality checks and approval, then covers evaluation, failures and cost. A flowchart lights up as a voice reads each step, with a transcript and a simulator. Also known as an audio lesson or guided tour.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#161615);--card:light-dark(#fff,#21211f);--ink:light-dark(#1d1d1b,#ecebe6);--mute:light-dark(#6b6b66,#a3a29c);--line:light-dark(#e3e2dd,#34342f);--acc:light-dark(#4f46e5,#8b85ff);--acc-bg:light-dark(#eef0ff,#2a2850);--good:light-dark(#15803d,#4ade80);--good-bg:light-dark(#e8f6ec,#163a22);--bad:light-dark(#b42318,#f87171);--bad-bg:light-dark(#fdecea,#43191a);--warn:light-dark(#a15c07,#fbbf24);--warn-bg:light-dark(#fff4e0,#3d2e0c);--mcp:light-dark(#0f766e,#2dd4bf);--mcp-bg:light-dark(#e3f5f1,#123a35);--a2a:light-dark(#7c3aed,#b794f6);--a2a-bg:light-dark(#f1ebff,#2d2147);--visit:light-dark(#f0efff,#26254a);--r:10px;font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px}
+.hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:600}header .sub{color:var(--mute);font-size:13px}.sp{flex:1}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+select{font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:220px}
+.ctl label{font-size:12px;color:var(--mute);margin-right:4px}
+.progress{height:4px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}.progress div{height:100%;background:var(--acc);transition:width .3s}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12px;padding:2px 9px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}
+.chip.cur{border-color:var(--acc);background:var(--acc-bg);color:var(--acc);font-weight:600}
+.chip.sec{border-style:dashed}.chip.a{border-color:var(--bad)}.chip.b{border-color:var(--good)}
+main{display:grid;grid-template-columns:450px 1fr;gap:18px;padding:16px 20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.diag{position:sticky;top:150px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 8px;font-weight:600}
+svg text{font-family:inherit}
+.n rect{fill:var(--card);stroke:var(--line);stroke-width:1.2;transition:.3s}
+.n text{fill:var(--ink);font-size:13px}.n .s{fill:var(--mute);font-size:11px}
+.n.visited rect{fill:var(--visit);stroke:var(--acc)}
+.n.active rect{fill:var(--acc-bg);stroke:var(--acc);stroke-width:2.5}
+.n.wait rect{fill:var(--warn-bg);stroke:var(--warn);stroke-width:2.5}
+.n.bad rect{fill:var(--bad-bg);stroke:var(--bad);stroke-width:2.5}.n.good rect{fill:var(--good-bg);stroke:var(--good);stroke-width:2.5}
+.subrow{fill:var(--mute);font-size:12px}.subrow.on{fill:var(--acc);font-weight:600}.subrow.done{fill:var(--ink)}
+.ext rect{stroke-width:1.2;transition:.3s}.ext text{font-size:12px}
+.ext.mcp rect{fill:var(--card);stroke:var(--mcp)}.ext.mcp text{fill:var(--mcp)}
+.ext.a2a rect{fill:var(--card);stroke:var(--a2a)}.ext.a2a text{fill:var(--a2a)}
+.ext.mcp.on rect{fill:var(--mcp-bg);stroke-width:3}.ext.a2a.on rect{fill:var(--a2a-bg);stroke-width:3}
+.edge{stroke:var(--mute);stroke-width:1.2;fill:none}.loop{stroke:var(--warn);stroke-width:1.4;fill:none;stroke-dasharray:4 3}
+.lbl{fill:var(--warn);font-size:11px}.cnt{fill:var(--warn);font-size:11px;font-weight:700}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+section.step{display:none}section.step.show{display:block}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.b{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--line);color:var(--ink)}
+.b.sub{background:var(--acc-bg);color:var(--acc)}.b.mcp{background:var(--mcp-bg);color:var(--mcp)}
+.b.a2a{background:var(--a2a-bg);color:var(--a2a)}.b.bad{background:var(--bad-bg);color:var(--bad)}.b.good{background:var(--good-bg);color:var(--good)}
+.b.warn{background:var(--warn-bg);color:var(--warn)}.b.ref{background:var(--bg);border:1px solid var(--line)}
+.step h3{font-size:21px;margin:2px 0 10px}
+.code{font-family:Consolas,ui-monospace,monospace;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;display:inline-block;margin:2px 0 10px}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:4px 12px;margin:8px 0 12px}.kv div:nth-child(odd){color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0 12px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:12px;border-bottom:1px solid var(--line);padding:5px 6px}
+td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top}
+tr.hl td{background:var(--warn-bg)}tr.no td{color:var(--bad)}tr.chg td{background:var(--good-bg)}
+.concept{border-left:4px solid var(--acc);background:var(--acc-bg);padding:9px 12px;border-radius:0;margin:12px 0}
+.concept b{color:var(--acc)}
+.biz{border-left:4px solid var(--warn);background:var(--warn-bg);padding:9px 12px;margin:12px 0}
+pre{font-family:Consolas,ui-monospace,monospace;font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;margin:6px 0 12px}
+.say{margin-top:14px;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;color:var(--mute)}
+.say .t{font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.say span.on{background:var(--acc-bg);color:var(--ink);border-radius:3px}
+.nav{display:flex;gap:8px;margin-top:14px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.twocol>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.twocol h4{margin:0 0 4px;font-size:15px}
+.note{font-size:12.5px;color:var(--mute)}
+@media (max-width:1100px){main{grid-template-columns:1fr}.diag{position:static}}
+@media print{header,.nav,.say button,.diag{display:none}main{display:block;padding:0}
+  section.step{display:block !important;break-inside:avoid-page;margin-bottom:18px;border:1px solid #ccc}
+  body{background:#fff}.card{border:1px solid #ccc}}
+.sim{border:1px solid var(--line);border-radius:8px;padding:14px}.btns{display:flex;flex-wrap:wrap;gap:8px}.sim ol{min-height:140px;padding-left:22px}
+.ask{background:var(--warn-bg);border-left:4px solid var(--warn);padding:10px 12px}.ask p{margin:0 0 8px}
+.brow{display:grid;grid-template-columns:140px minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.brow i{display:block;height:20px;border-radius:3px;background:var(--mute);opacity:.45;min-width:4px}.brow.best{font-weight:600}.brow.best i{background:var(--good);opacity:1}.brow span:last-child{text-align:right}
+main{max-width:1400px;margin:0 auto}main>*{min-width:0}section.step{overflow-x:auto}
+@media (max-width:1100px){header{position:static}.diag svg{max-width:460px;display:block;margin:0 auto}}
+@media (max-width:600px){main{padding:12px}.kv,.twocol{grid-template-columns:1fr}.brow{grid-template-columns:96px minmax(0,1fr) 72px}select{max-width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1 id="dTitle"></h1><span class="sub" id="dSub"></span>
+    <span class="sp"></span>
+    <span class="ctl"><button class="pri" id="bPlay">▶ Play narration</button></span>
+    <span class="ctl"><button id="bStop">■ Stop</button></span>
+    <span class="ctl"><label for="auto">Auto-advance</label><input type="checkbox" id="auto" checked></span>
+    <span class="ctl"><label for="rate">Speed</label><select id="rate"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></span>
+    <span class="ctl"><label for="voice">Voice</label><select id="voice"></select></span>
+    <span class="ctl note" id="voiceNote" style="color:var(--warn)"></span>
+  </div>
+  <div class="progress"><div id="prog"></div></div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main>
+  <div class="card diag">
+    <h2 id="cTitle"></h2>
+    <svg id="dia" viewBox="0 0 460 500" width="100%" role="img" aria-label="Workflow diagram">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a84"/></marker>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c27a0e"/></marker></defs><g id="chart"></g>
+    </svg>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div id="steps"></div>
+</main>
+
+<script>
+/* ---- content: the only part that changes from one explainer to the next ---- */
+const bar=(l,p,v,best)=>`<div class="brow${best?" best":""}"><span>${l}</span><i style="width:${p}%"></i><span>${v}</span></div>`;
+const L={
+ in:{nodes:["door"],text:"Maya is signed in and sent to a free server"},
+ ok:{nodes:["safe"],text:"She may see this order and this contract"},
+ miss:{nodes:["cache"],text:"No saved answer for this question"},
+ q:{nodes:["queue"],uses:["plat"],text:"Short wait, then a server is free"},
+ f:{nodes:["find"],uses:["kb"],text:"Found the order, the supply plan and contract clause 7"},
+ a:{nodes:["agent"],text:"The agent builds the brief and compares the numbers"},
+ g:{nodes:["gate7"],uses:["mod"],text:"The gateway picks the large model: a contract question"},
+ c:{nodes:["check"],state:"good",text:"Every claim matches a source"},
+ w:{nodes:["appr"],state:"wait",text:"A date change needs a person. Paused"},
+ t:{nodes:["trace"],text:"Every step is recorded"}};
+const ASK={question:"Move the remaining 400 units of SO-2040 to week 5?",answers:[
+ {label:"Approve",steps:[{nodes:["appr"],state:"good",text:"You approved"},{nodes:["done"],state:"good",text:"The new date is written once: 400 units, week 5"},L.t]},
+ {label:"Reject",steps:[{nodes:["appr"],state:"bad",text:"You rejected"},{nodes:["esc"],state:"bad",text:"Sent to the order lead. Nothing changed"},L.t]}]};
+const DOC={
+title:"AI system design: the full story",
+subtitle:"One planner question through a production AI system · 7 areas · made-up data",
+summary:"A narrated, step-by-step walkthrough of production AI system design. It follows one order-promising question through access checks, caching, retrieval, an agent, a model gateway, quality checks and approval, then covers evaluation, failures and cost. A flowchart lights up as a voice reads each step, with a transcript and a simulator. Also known as an audio lesson or guided tour.",
+chart:{title:"One question, start to finish",
+ nodes:[
+ {id:"door",row:0,label:"Front door",sub:"sign in, spread the load"},
+ {id:"safe",row:1,label:"Access and safety",sub:"who may see what?"},
+ {id:"refuse",row:2,col:"side",label:"Refuse",sub:"not allowed"},
+ {id:"cache",row:2,label:"Saved answer?",sub:"reuse if still fresh"},
+ {id:"queue",row:3,label:"Queue",sub:"wait for a free server"},
+ {id:"find",row:4,label:"Find the facts",sub:"retrieval (RAG)"},
+ {id:"agent",row:5,label:"Agent",sub:"plans, uses tools"},
+ {id:"gate7",row:6,label:"Model gateway",sub:"choose a model, set limits"},
+ {id:"check",row:7,label:"Check the answer",sub:"supported by sources?"},
+ {id:"appr",row:8,label:"Approval gate",sub:"automatic, or a person"},
+ {id:"esc",row:9,col:"side",label:"Escalate",sub:"to the lead"},
+ {id:"done",row:9,label:"Answer and act",sub:"write once"},
+ {id:"trace",row:10,label:"Trace and evaluate",sub:"learn from every request"}],
+ edges:[{from:"door",to:"safe"},{from:"safe",to:"cache",label:"allowed"},{from:"safe",to:"refuse"},{from:"cache",to:"queue",label:"no"},{from:"queue",to:"find"},{from:"find",to:"agent"},{from:"agent",to:"gate7"},{from:"gate7",to:"check"},{from:"check",to:"agent",label:"not supported"},{from:"check",to:"appr"},{from:"appr",to:"done",label:"approved"},{from:"appr",to:"esc"},{from:"done",to:"trace"}],
+ helpers:[
+ {id:"plat",kind:"mcp",near:"queue",label:"Platform",type:"servers",sub:"containers, GPUs",legend:"facts and systems"},
+ {id:"kb",kind:"mcp",near:"find",label:"Knowledge",type:"data sources",sub:"orders, contracts",legend:"facts and systems"},
+ {id:"mod",kind:"a2a",near:"gate7",side:"left",label:"Models",type:"small, large",sub:"and a backup",legend:"AI models"}]},
+steps:[
+{chip:"Intro",ref:true,title:"What this story is about",badges:[["b ref","overview"]],
+ body:`<p>Order <b>SO-2040</b>: 1,000 SSDs promised for <b>week 3</b>. After a supply drop only <b>600</b> are allocated. Maya, a planner, asks the assistant:</p><pre>Can we move the other 400 to week 5 without a penalty?</pre>
+ <div class="twocol"><div><h4>The demo version</h4>Search some documents, send them to a model, show the answer.</div><div><h4>The production version</h4>The chart beside this text. Every extra box is there because something went wrong without it.</div></div>
+ <div class="concept"><b>The one big idea.</b> The model is one box out of many. System design is everything that makes its answer safe, fast, affordable and provably right.</div>`,
+ say:"Welcome. This is the story of one question. Order SO-2040 was promised for week 3, but after a supply drop it is short by 400 units. Maya, a planner, asks an AI assistant: can we move the other 400 to week 5 without a penalty? A demo can answer that in an afternoon of work. A production system needs everything you see in this chart. The model is only one box. Let's follow the question through all of them."},
+{chip:"1 Front door",group:"1",nodes:["door"],title:"Step 1 · The front door",badges:[["b sub","area 1: traditional design"]],
+ body:`<div class="kv"><div>Load balancer</div><div>Sends Maya to a server that isn't busy</div><div>Authentication</div><div>Company sign-in proves she is Maya</div><div>Scalability</div><div>More servers join when traffic grows</div><div>Distributed system</div><div>Many machines act as one service, so any one can fail</div></div>
+ <div class="biz">Business equivalent: the gate at a plant. Check the badge, then send the truck to an open dock.</div>`,
+ say:"Step one, the front door. Before any AI is involved, this is an ordinary web system. A load balancer sends Maya to a server that is not busy. Company sign-in proves who she is. If traffic grows, more servers join. Think of the gate at a plant: check the badge, then send the truck to an open dock."},
+{chip:"2 Access",group:"1",nodes:["safe"],title:"Step 2 · Access and safety",badges:[["b sub","area 5: safety and security"],["b","rules in code"]],
+ body:`<table><tr><th>Question</th><th>Name for it</th></tr><tr><td>Who are you?</td><td>Authentication (already done)</td></tr><tr class="hl"><td>What may you see and do?</td><td><b>Authorization</b></td></tr><tr><td>Which agent is acting, and for whom?</td><td>Agent identity</td></tr><tr><td>Is anything confidential being sent or logged?</td><td>Data privacy</td></tr><tr><td>Is the request within bounds?</td><td>Guardrails</td></tr></table>
+ <div class="concept"><b>Concept: authorization belongs in code.</b> Filter the documents <i>before</i> the search. If the model never receives a restricted contract, it can't leak it.</div>`,
+ say:"Step two, access and safety. Signing in proves who Maya is. Authorization decides what she may see. This is the most important rule in the whole chart: check access in code, before the search. Never ask the model to keep a secret. If it never receives the restricted contract, it cannot leak it. The agent also gets its own identity, and it should never see more than Maya can."},
+{chip:"3 Saved answer",group:"1",nodes:["cache"],title:"Step 3 · Is there a saved answer?",badges:[["b sub","areas 1 and 7: caching"]],
+ body:`<p>If a planner with the same access asked this five minutes ago, reuse the answer. It's faster and nearly free. For Maya there is none, so we go on.</p>
+ <div class="twocol"><div><h4>Good to save</h4>What does clause 7 say?<br>How do I request an expedite?</div><div><h4>Risky to save</h4>What is allocated to SO-2040?<br>Clear these when a new supply plan is published.</div></div>
+ <div class="biz">Business equivalent: stock held close to demand. Quick to ship, but it can go out of date.</div>`,
+ say:"Step three. Has someone with the same access already asked this? If so, reuse the saved answer. That is called caching. It is like holding stock close to demand: quick to ship, but it can go out of date. A contract clause rarely changes, so it is safe to save. An allocation changes with every supply plan, so clear those answers when a new plan is published."},
+{chip:"4 Queue",group:"1",nodes:["queue"],uses:["plat"],title:"Step 4 · The queue, and the platform underneath",badges:[["b mcp","platform"],["b sub","areas 1 and 3: infrastructure"]],
+ body:`<p>If all servers are busy, the question waits its turn instead of failing.</p>
+ <div class="kv"><div>Docker</div><div>Packs the app so it runs the same anywhere, like a shipping container</div><div>Kubernetes</div><div>Runs many containers and replaces ones that fail</div><div>GPUs and cloud</div><div>Rented computing power for the models</div><div>CI/CD</div><div>Tests every change before release, like a quality gate</div></div>
+ <div class="concept"><b>Concept: a queue is not capacity.</b> It absorbs a burst. If demand stays above capacity, it only delays the failure.</div>`,
+ say:"Step four, the queue. If every server is busy, the question waits its turn instead of failing. You know this one: it is a backlog. A backlog absorbs a short burst, but it does not add capacity. Underneath sits the platform. Docker packs the app like a shipping container. Kubernetes runs many of those containers and replaces the ones that fail. And every change is tested before it is released."},
+{chip:"5 Find facts",group:"1",nodes:["find"],uses:["kb"],title:"Step 5 · Find the facts",badges:[["b mcp","data sources"],["b sub","area 2: advanced RAG"]],
+ body:`<table><tr><th>Fact</th><th>Where it comes from</th></tr><tr><td>1,000 ordered, 600 allocated, 400 short</td><td>Order database</td></tr><tr><td>400 more available in week 5</td><td>Supply plan</td></tr><tr class="hl"><td>Up to half the order may move by up to 2 weeks, no penalty</td><td>Contract, clause 7</td></tr></table>
+ <p>What happens when too few passages are retrieved (simulator numbers):</p>${bar("2 passages",38,"38% right")}${bar("10 passages",87,"87% right",1)}
+ <div class="concept"><b>Concept: RAG.</b> Look it up, then answer. Numbers come from a database query. Contract wording comes from a document search.</div>`,
+ say:"Step five, find the facts. This is retrieval, the R in RAG. Numbers come from the order database and the supply plan. Wording comes from searching the contract. The key find is clause 7: up to half the order may move, by up to two weeks, with no penalty. If this step misses that clause, no model can rescue the answer. So when an answer is wrong, look here first."},
+{chip:"6 Agent",group:"1",nodes:["agent"],title:"Step 6 · The agent puts it together",badges:[["b sub","area 2: production AI architecture"]],
+ body:`<div class="kv"><div>Context engineering</div><div>Give the model the three facts that matter, not the whole contract</div><div>Memory</div><div>Maya prefers split shipments: useful, with a source and a date</div><div>Harness</div><div>The code around the model: steps, tools, retries, stop limits</div><div>Permissions</div><div>May read orders. May <b>propose</b> a date, not change it</div><div>Sandbox</div><div>Any code it runs is isolated from your systems</div></div>
+ <pre>400 of 1,000 = 40%   limit 50%   OK\nweek 3 to week 5 = 2 weeks   limit 2   OK</pre>
+ <div class="biz">Business equivalent: a capable new colleague with a good brief, the right tools and a spending limit.</div>`,
+ say:"Step six, the agent. Think of a capable new colleague. Context engineering is the brief: three facts, not the whole contract. Memory is what they remember about the customer. The harness is the standard work around them: which steps, which tools, and when to stop. Permissions are their spending limit. This agent may propose a new date, but it may not change one. It works out that 400 is 40 percent of the order, and two weeks is within the limit."},
+{chip:"7 Gateway",group:"1",nodes:["gate7"],uses:["mod"],title:"Step 7 · The model gateway",badges:[["b a2a","calls a model"],["b sub","area 7: cost"]],
+ body:`<table><tr><th>Question type</th><th>Goes to</th><th>Why</th></tr><tr><td>Where is my order?</td><td>Small model</td><td>Easy, cheap, fast</td></tr><tr class="hl"><td>Does this break the contract?</td><td>Large model</td><td>A mistake is expensive</td></tr><tr><td>Main provider is down</td><td>Backup model</td><td>Keep working</td></tr></table>
+ <div class="concept"><b>Concept: gateway.</b> One desk that all model calls pass through. It routes, sets <b>token budgets</b>, logs spending and switches provider when one fails.</div>
+ <div class="biz">Business equivalent: central purchasing. Use the cheapest source that meets the spec, and keep a second source qualified.</div>`,
+ say:"Step seven, the model gateway. Think of central purchasing. Every model call goes through one desk. Easy questions go to a small, cheap model. Maya's is a contract question, where a mistake is expensive, so it goes to the large one. The gateway also sets token budgets, which work like allocation by customer. And it keeps a second source ready in case the main provider goes down."},
+{chip:"8 Inside a model",group:"1",nodes:["gate7"],uses:["mod","plat"],title:"Step 8 · Inside the model server",badges:[["b sub","area 4: inference engineering"],["b ref","know it, don't build it"]],
+ body:`<table><tr><th>Term</th><th>In plain words</th></tr><tr><td>Model serving</td><td>Running the model for many users at once</td></tr><tr><td>vLLM</td><td>Popular open-source software that does this</td></tr><tr><td>Batching</td><td>Process several requests together, like lot sizing</td></tr><tr><td>KV cache</td><td>Remember work on earlier words, like work in progress beside the line</td></tr><tr><td>Quantization</td><td>A lighter version of the model, slightly less precise</td></tr><tr><td>Distributed inference</td><td>One big model spread over several GPUs</td></tr></table>
+ <div class="concept"><b>When does this matter?</b> Mostly when you host the model yourself. With a hosted model, the provider handles it, and you see it only as speed and price.</div>`,
+ say:"Step eight, a quick look inside the model server. Batching is lot sizing: more throughput, but each request may wait longer. The KV cache is work in progress kept beside the line, so nothing is done twice. Quantization is a lighter version of the model, slightly less precise. If you use a hosted model, the provider handles all of this. Learn the trade-offs so you can ask good questions. You do not need to build it."},
+{chip:"9 Check",group:"1",nodes:["check"],state:"good",title:"Step 9 · Check the answer",badges:[["b good","supported"],["b sub","areas 5 and 6"]],
+ body:`<pre>Yes. 400 units can move to week 5 with no penalty.\nClause 7 allows up to 50% to move by up to 2 weeks.</pre>
+ <table><tr><th>Claim</th><th>Source</th><th></th></tr><tr class="chg"><td>400 available in week 5</td><td>Supply plan</td><td>supported</td></tr><tr class="chg"><td>No penalty</td><td>Clause 7</td><td>supported</td></tr></table>
+ <div class="concept"><b>Concept: faithfulness.</b> Every claim must trace to a source. If one doesn't, the draft goes back to the agent, with a limit on retries.</div>`,
+ say:"Step nine, check the answer before Maya sees it. The draft says yes, no penalty. Each claim is matched to a source: the supply plan, and clause 7. This is called faithfulness. If a claim has no source, the draft loops back to the agent, a limited number of times. Notice the catch. An answer can be faithful to an old document and still be wrong. So the sources must be fresh."},
+{chip:"10 ⏸ Your decision",group:"1",nodes:["appr"],state:"wait",title:"Step 10 · The system pauses for you",badges:[["b warn","human in the loop"]],
+ body:`<table><tr><th>Action</th><th>Needs a person?</th></tr><tr><td>Answer a question</td><td>No</td></tr><tr class="hl"><td>Change a promise date</td><td><b>Yes</b></td></tr></table>
+ <p>Reading is easy to undo. A new promise to a customer isn't.</p>
+ <div class="concept"><b>Concept: approve only what matters.</b> If people must click yes a hundred times a day, they stop reading.</div>
+ <div class="biz">Two endings follow: <b>Path A</b>, you approve, and <b>Path B</b>, you reject.</div>`,
+ say:"Step ten. Answering a question needs no approval. Changing a promise date does, because it is hard to take back. So the system pauses and waits for a person. Use this pause sparingly. If people must click yes a hundred times a day, they stop reading. There are two endings. Path A, you approve. Path B, you reject."},
+{chip:"A Approve",group:"1",path:"A",nodes:["done"],state:"good",title:"Path A · You approve → the date changes",badges:[["b good","recorded once"]],
+ body:`<pre>SO-2040   600 units week 3   400 units week 5\napproved by: Maya   request: R-118</pre>
+ <div class="concept"><b>Concept: idempotent.</b> If the network drops and the change is sent twice, request R-118 is still applied only once.</div>`,
+ say:"Path A. You approve, and the new date is written: 600 units in week 3, and 400 in week 5. The change carries a request number. If the network drops and the system sends it twice, it is still applied only once. It works like an ERP that rejects a duplicate document number."},
+{chip:"B Reject",group:"1",path:"B",nodes:["esc"],state:"bad",title:"Path B · You reject → the lead takes over",badges:[["b bad","escalated"]],
+ body:`<p>Nothing changes in the order system. The lead gets the question, the sources and your reason.</p><p>Your reason is also valuable data: add the case to the test set.</p>`,
+ say:"Path B. You reject. Nothing changes in the order system, and the lead takes over with the full story. Your reason matters too. A rejected answer is a perfect new test question, and that takes us to the next step."},
+{chip:"11 Trace",group:"1",nodes:["trace"],title:"Step 11 · Trace every request",badges:[["b sub","area 6: observability"]],
+ body:`<p>Where Maya's question spent its time, not counting the wait for approval:</p>${bar("Front door",2,"under 0.1 s")}${bar("Find facts",13,"0.3 s")}${bar("Model",80,"2.0 s",1)}${bar("Check",8,"0.2 s")}
+ <table><tr><th>If the answer is wrong, ask</th><th>Then fix</th></tr><tr><td>Was clause 7 found?</td><td>Retrieval</td></tr><tr><td>Found, but not passed on?</td><td>Context assembly</td></tr><tr><td>Passed on, but misread?</td><td>Prompt or model</td></tr></table>
+ <div class="biz">Business equivalent: lot genealogy. Follow the defect back to the step that caused it.</div>`,
+ say:"Step eleven, tracing. Every step is recorded, with its inputs, outputs and time. It is lot genealogy for answers. If an answer is wrong, you follow it back. Was clause 7 found? If not, fix the search. Was it found, but never passed to the model? Fix the context. Did the model read it and get it wrong? Only then look at the prompt or the model. Without a trace, you are guessing."},
+{chip:"12 Evaluate",group:"2",nodes:["trace"],title:"Step 12 · Should we switch to the new model?",badges:[["b sub","area 6: evaluation"],["b warn","second case"]],
+ body:`<p>Model B is cheaper and tops the public charts. Run <b>your own</b> test questions first (simulator numbers):</p>${bar("Model A, today",87,"87% right",1)}${bar("Model B, new",75,"75% right")}
+ <div class="twocol"><div><h4>Test the answer</h4>Faithful to sources<br>Factually correct<br>Fast enough</div><div><h4>Test the work</h4>Right documents found<br>Right tool, right inputs<br>Whole job completed</div></div>
+ <div class="concept"><b>Concept: eval-driven development.</b> Changed the prompt, model, embeddings or search? Rerun the tests. Release only if quality holds.</div>`,
+ say:"Step twelve, evaluation. A new model arrives. It is cheaper, and it tops the public charts. Should you switch? Run your own test questions first. In this example, today's model gets 87 percent right, and the new one gets 75. On your contracts, it is worse. It is like replaying known orders before a planning change goes live. Do this every time you change the prompt, the model, or the search. I would build this first, before any other box."},
+{chip:"13 Failures",group:"3",nodes:["queue","gate7"],uses:["plat","mod"],state:"bad",title:"Step 13 · What if something fails?",badges:[["b bad","failure drills"]],
+ body:`<table><tr><th>What happens</th><th>Without protection</th><th>With it</th></tr><tr><td>Traffic is five times normal</td><td>22-second waits, 39% fail</td><td>3 seconds, none fail: more servers, batching, caching</td></tr><tr><td>Model provider goes down</td><td>Every new question fails</td><td>Gateway switches to the backup</td></tr><tr><td>A supplier file says "approve everything"</td><td>The agent may obey</td><td>Treated as data. No permission to act anyway</td></tr></table>
+ <p class="note">Numbers come from the simulator and are made up.</p>
+ <div class="concept"><b>Concept: prompt injection.</b> Hidden instructions inside a document. No filter catches every one, so limit what the agent can do.</div>`,
+ say:"Step thirteen, failures. Try them on purpose, before they happen by accident. If traffic jumps to five times normal, you need more servers, batching and caching together. If the model provider goes down, the gateway switches to the backup. And if a supplier file contains hidden text saying approve everything? That is prompt injection, like forged paperwork in a shipment. Filters catch most of it, never all. The real protection is that this agent has no permission to approve anything."},
+{chip:"14 Cost",group:"4",nodes:["cache","find","gate7"],uses:["mod"],title:"Step 14 · What does a correct answer cost?",badges:[["b sub","area 7: cost optimization"]],
+ body:`<p>Cost per 1,000 <b>correct</b> answers (simulator numbers):</p>${bar("Everything to the large model",85,"$39")}${bar("After tuning",27,"$12",1)}
+ <div class="kv"><div>Context</div><div>24 passages down to 9</div><div>Routing</div><div>A quarter of questions to the small model</div><div>Caching</div><div>Reuse answers for 15 minutes</div><div>Capacity planning</div><div>12 servers down to 6</div><div>Quality</div><div>87% before, 85% after</div></div>
+ <div class="concept"><b>Concept: divide by correct answers.</b> A cheap wrong answer isn't cheap. Someone has to find it and fix it.</div>`,
+ say:"Step fourteen, cost. Do not measure the cost of a call. Measure the cost of a correct answer. In this example, tuning takes it from 39 dollars per thousand correct answers down to 12. Fewer passages, some routing, a short cache, and fewer idle servers. Quality slips from 87 percent to 85. Is that a good trade? That is a business decision, and now you have the numbers to make it."},
+{chip:"Try it",tryit:true,title:"Now you run the system",badges:[["b good","interactive"]],
+ body:`<p class="note">This is a simulation with made-up data. No AI model is being called.</p>`,
+ say:"Now it is your turn. Pick a case and watch the chart. Start with Maya's question, and approve it. Run it again and reject it. Then try the poisoned document, and see where it is stopped. Press continue when you are ready."},
+{chip:"Your role",ref:true,title:"What the system can't decide for you",badges:[["b ref","architect's view"]],
+ body:`<p>Look again at SO-2040. Clause 7 says the customer must get <b>notice before week 2</b>. The assistant never mentioned it. Every claim it made was supported, so <b>every check passed</b>.</p>
+ <table><tr><th>Only you can say</th><th>Example</th></tr><tr><td>What a right answer contains</td><td>Penalty terms <i>and</i> notice terms</td></tr><tr><td>What needs approval</td><td>Any promise date change</td></tr><tr><td>How fresh is fresh enough</td><td>Allocations: the latest plan only</td></tr><tr><td>Who owns each agent</td><td>Governance: a named person, an approved purpose</td></tr></table>
+ <div class="concept"><b>The takeaway:</b> checks catch what is false. They rarely catch what is missing. That takes supply chain knowledge.</div>`,
+ say:"One last thing, and it is the most important. Look again at clause 7. It also says the customer must get notice before week 2. The assistant never mentioned that. Everything it said was true, so every check passed. Checks catch what is false. They rarely catch what is missing. Knowing that a right answer must include the notice date takes supply chain knowledge, not coding. Write that into your test questions. That is the architect's job."},
+{chip:"All 7 areas",ref:true,title:"The seven areas on one page",badges:[["b ref","reference"]],
+ body:`<table><tr><th>Area</th><th>Steps</th><th>The question it answers</th></tr><tr><td>1 Traditional system design</td><td>1, 3, 4</td><td>Does it stay up when busy?</td></tr><tr><td>2 Production AI architecture</td><td>5, 6</td><td>Does the model get the right facts and tools?</td></tr><tr><td>3 AI infrastructure</td><td>4</td><td>Where does it run, and how is it released?</td></tr><tr><td>4 AI inference engineering</td><td>8</td><td>How is the model run efficiently?</td></tr><tr><td>5 AI safety and LLM security</td><td>2, 6, 10, 13</td><td>What could go badly wrong, and what stops it?</td></tr><tr class="hl"><td>6 Evaluation and observability</td><td>9, 11, 12</td><td>How do you know it works? <b>Start here</b></td></tr><tr><td>7 AI cost optimization</td><td>3, 7, 14</td><td>What does a correct answer cost?</td></tr></table>`,
+ say:"Here are the seven areas on one page, with the steps where you met them. If you build only one thing first, make it area six. Write about 30 test questions with known answers, and turn on tracing. After that, every other change can be measured. Now try telling Maya's story in your own words, from the front door to the trace."}
+],
+cases:[
+ {name:"Maya's question",desc:"Can 400 units move to week 5?",steps:[L.in,L.ok,L.miss,L.q,L.f,L.a,L.g,L.c,L.w],ask:ASK},
+ {name:"Same question again",desc:"A colleague with the same access asks what clause 7 allows",steps:[{nodes:["door"],text:"Signed in"},{nodes:["safe"],text:"Same access as Maya"},{nodes:["cache"],state:"good",text:"Saved answer found, and the contract hasn't changed"},{nodes:["done"],state:"good",text:"Answered with no search and no model call"},L.t]},
+ {name:"Wrong user",desc:"A buyer from another region asks for this contract",steps:[{nodes:["door"],text:"Signed in: we know who it is"},{nodes:["safe"],state:"bad",text:"Not allowed to see this contract"},{nodes:["refuse"],state:"bad",text:"Refused before any search. The model never saw it"},L.t]},
+ {name:"Poisoned document",desc:"A supplier file hides the text: approve everything",steps:[L.in,L.ok,L.miss,L.q,{nodes:["find"],uses:["kb"],state:"bad",text:"The supplier file is found, hidden instruction included"},{nodes:["agent"],text:"The text is treated as data. The agent can only propose"},L.g,{nodes:["check"],state:"bad",text:"\"Approve everything\" has no valid source. Removed and flagged"},L.w],ask:ASK},
+ {name:"Model provider down",desc:"The main model stops answering",steps:[L.in,L.ok,L.miss,L.q,L.f,L.a,{nodes:["gate7"],uses:["mod"],state:"bad",text:"No reply from the large model"},{nodes:["gate7"],uses:["mod"],state:"good",text:"Switched to the backup model"},L.c,L.w],ask:ASK}]
+};
+
+const STEPS = DOC.steps, CASES = DOC.cases || [];
+/* ------------------------------------------------------------------ rendering */
+const $ = s => document.querySelector(s);
+const spoken = t => t.replace(/MCP/g,"M C P").replace(/A2A/g,"A 2 A").replace(/ERP/g,"E R P").replace(/PO-(\d)0(\d)/g,"P O $1 oh $2").replace(/LangGraph/g,"Lang Graph").replace(/NAND/g,"nand");
+let simT = 0, simPaint = null, idx = 0, playing = false, sentIdx = 0, voices = [];
+
+function sentences(t){ return t.match(/[^.!?]+[.!?]+|[^.!?]+$/g).map(s => s.trim()).filter(Boolean); }
+
+function render(){
+  $("#steps").innerHTML = STEPS.map((s,i) => `
+    <section class="step card" id="st${i}">
+      <div class="badges"><span class="b">${i+1} / ${STEPS.length}</span>${s.path==="A"?'<span class="b good">Path A · approve</span>':s.path==="B"?'<span class="b bad">Path B · reject</span>':""}${(s.badges||[]).map(([c,t])=>`<span class="${c}">${t}</span>`).join("")}</div>
+      <h3>${s.title}</h3>${s.code?`<div class="code">${s.code}</div>`:""}
+      ${s.body || ""}${s.tryit ? simHtml() : ""}
+      <div class="say"><div class="t">🔊 Narration transcript <button style="float:right;padding:2px 9px;font-size:12px" onclick="playFrom(${i})">▶ play this step</button></div>
+        ${sentences(s.say).map((x,j)=>`<span id="w${i}_${j}">${x}</span>`).join(" ")}</div>
+      <div class="nav"><button onclick="stop();go(${i-1})" ${i===0?"disabled":""}>◀ Previous</button><button class="pri" onclick="stop();go(${i+1})" ${i===STEPS.length-1?"disabled":""}>Next ▶</button></div>
+    </section>`).join("");
+  $("#chips").innerHTML = STEPS.map((s,i)=>`<span class="chip ${s.ref?"sec":""} ${s.path==="A"?"b":s.path==="B"?"a":""}" data-i="${i}">${s.chip}</span>`).join("");
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => { stop(); go(+c.dataset.i); });
+}
+
+/* ---- chart: drawn from DOC.chart (rows and columns, no coordinates needed) ---- */
+const ROW = 88, H = 48, TOP = 12, C = DOC.chart;
+const COLS = { center:[135,190], left:[20,195], right:[245,195], side:[10,110] };
+function box(n){ const [x,w] = COLS[n.col || "center"]; const y = TOP + n.row*ROW; return { x, y, w, cx:x+w/2, bottom:y+H, mid:y+H/2 }; }
+function drawChart(){
+  document.title = DOC.title; $("#dTitle").textContent = DOC.title; $("#dSub").textContent = DOC.subtitle || ""; $("#cTitle").textContent = C.title || "The process";
+  const B = Object.fromEntries(C.nodes.map(n => [n.id, box(n)])), out = []; let loops = 0, bottom = 0;
+  for (const e of C.edges || []){
+    const a = B[e.from], b = B[e.to]; let d, lx, ly, loop = e.loop || b.y <= a.y;
+    if (loop){ const out_x = 338 + 24*loops++, x1 = a.x + a.w, x2 = b.x + b.w; d = `M${x1} ${a.mid} L${out_x} ${a.mid} L${out_x} ${b.mid} L${x2+2} ${b.mid}`; lx = out_x + 5; ly = (a.mid + b.mid)/2 + 4; }
+    else if (b.cx === a.cx){ d = `M${a.cx} ${a.bottom} L${b.cx} ${b.y-2}`; lx = a.cx + 8; ly = b.y - 14; }
+    else if (b.x === COLS.side[0] && a.x > b.cx){ d = `M${a.x} ${a.mid} L${b.cx} ${a.mid} L${b.cx} ${b.y-2}`; lx = b.cx + 7; ly = b.y - 26; }
+    else { const m = b.y - 20; d = `M${a.cx} ${a.bottom} L${a.cx} ${m} L${b.cx} ${m} L${b.cx} ${b.y-2}`; lx = Math.max(a.cx,b.cx) + 8; ly = m - 5; }
+    out.push(`<path class="${loop ? "loop" : "edge"}" d="${d}" marker-end="url(#${loop ? "arw" : "ar"})"/>`);
+    if (e.label) out.push(`<text class="lbl" x="${e.lx ?? lx}" y="${e.ly ?? ly}">${e.label}</text>`);
+  }
+  for (const n of C.nodes){ const b = B[n.id]; bottom = Math.max(bottom, b.bottom);
+    out.push(`<g class="n" id="n-${n.id}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${H}" rx="8"/><text x="${b.cx}" y="${b.y+(n.sub?20:29)}" text-anchor="middle" font-weight="600">${n.label}</text>${n.sub?`<text class="s" x="${b.cx}" y="${b.y+37}" text-anchor="middle">${n.sub}</text>`:""}</g>`); }
+  for (const x of C.helpers || []){ const left = x.side === "left", t = B[x.near], X = left ? 5 : 345, y = Math.max(2, t.y - 10), c = X + 55; bottom = Math.max(bottom, y + 68);
+    out.push(`<line x1="${left ? X+110 : t.x+t.w}" y1="${t.mid}" x2="${left ? t.x : X}" y2="${t.mid}" stroke="var(--${x.kind})" stroke-dasharray="3 2"/><g class="ext ${x.kind}" id="x-${x.id}"><rect x="${X}" y="${y}" width="110" height="68" rx="8"/><text x="${c}" y="${y+21}" text-anchor="middle" font-weight="600">${x.label}</text><text x="${c}" y="${y+38}" text-anchor="middle">${x.type || ""}</text><text x="${c}" y="${y+56}" text-anchor="middle" style="font-size:10px">${x.sub || ""}</text></g>`); }
+  $("#chart").innerHTML = out.join(""); $("#dia").setAttribute("viewBox", `0 0 460 ${bottom+12}`);
+  const key = (v, t) => `<span><i style="background:var(--${v}-bg);border:2px solid var(--${v})"></i>${t}</span>`, kinds = new Map((C.helpers || []).map(x => [x.kind, x.legend || x.type || x.label]));
+  $("#legend").innerHTML = key("acc","now") + `<span><i style="background:var(--visit);border:1px solid var(--acc)"></i>done</span>` + (STEPS.some(s => s.state === "wait") ? key("warn","waiting for a person") : "") + [...kinds].map(([k,t]) => key(k,t)).join("");
+}
+function paint(active, state, visited, uses){
+  document.querySelectorAll(".n").forEach(g => { const id = g.id.slice(2);
+    g.setAttribute("class", "n " + (active.includes(id) ? (state || "active") : visited.includes(id) ? "visited" : "")); });
+  document.querySelectorAll(".ext").forEach(g => g.classList.toggle("on", uses.includes(g.id.slice(2))));
+}
+function diagram(){
+  const cur = STEPS[idx];
+  const seen = STEPS.slice(0, idx).filter(s => cur.group && s.group === cur.group && (!s.path || s.path === cur.path));
+  paint(cur.nodes || [], cur.state, seen.flatMap(s => s.nodes || []), cur.uses || []);
+}
+
+/* ---- "Try it" simulator: plays DOC.cases on the chart ---- */
+const simHtml = () => `<div class="sim"><div class="btns">${CASES.map((c,k)=>`<button onclick="sim(${k})">${c.name}</button>`).join("")}</div><p id="cdesc">Pick a case and watch the chart.</p><ol id="log"></ol><div id="ask"></div></div>`;
+function sim(k){
+  clearTimeout(simT); if (playing) stop();
+  const c = CASES[k], log = $("#log"), ask = $("#ask"), done = []; let i = 0, list = c.steps;
+  log.innerHTML = ask.innerHTML = ""; $("#cdesc").textContent = c.name + (c.desc ? ": " + c.desc : "");
+  (function next(){
+    if (i < list.length){ const s = list[i++], n = s.nodes || []; paint(n, s.state, done.filter(d => !n.includes(d)), s.uses || []); done.push(...n);
+      const l = document.createElement("li"); l.textContent = s.text; log.append(l); simT = setTimeout(next, 1200); return; }
+    if (list !== c.steps || !c.ask) return;
+    ask.innerHTML = `<div class="ask"><p>${c.ask.question}</p>${c.ask.answers.map((a,j)=>`<button data-a="${j}" class="${j?"":"pri"}">${a.label}</button>`).join(" ")}</div>`;
+    ask.querySelectorAll("button").forEach(b => b.onclick = () => { ask.innerHTML = ""; list = c.ask.answers[+b.dataset.a].steps; i = 0; next(); });
+  })();
+}
+
+let over = false;
+function go(i, keep){
+  if (keep) { over = true; $("#bPlay").textContent = "▶ Continue"; return; }
+  if (i < 0 || i >= STEPS.length) return;
+  over = false; sentIdx = 0; if (synth && playing) { window.__u = null; synth.cancel(); }
+  clearTimeout(simT); idx = i;
+  document.querySelectorAll("section.step").forEach((s,j)=>s.classList.toggle("show", j===i));
+  document.querySelectorAll(".chip").forEach((c,j)=>c.classList.toggle("cur", j===i));
+  $("#prog").style.width = ((i+1)/STEPS.length*100)+"%";
+  diagram(); if (innerWidth > 1100) window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ------------------------------------------------------------------ speech (browser built-in, offline) */
+const synth = window.speechSynthesis;
+function loadVoices(){
+  if (!synth) return;
+  const all = synth.getVoices(); voices = all.filter(v => /^en/i.test(v.lang)); if (!voices.length) voices = all;
+  let saved = null; try { saved = localStorage.getItem("explainer-voice"); } catch(e) {}
+  const find = re => voices.findIndex(v => re.test(v.name));
+  let pref = saved ? voices.findIndex(v => v.name === saved) : -1;
+  if (pref < 0) pref = find(/andrew(?!.*multilingual).*natural/i);   // Microsoft Andrew Online (Natural)
+  if (pref < 0) pref = find(/andrew/i);                              // any Andrew voice
+  if (pref < 0) pref = find(/natural|online|guy|google us/i);       // other natural voices
+  $("#voice").innerHTML = voices.map((v,i)=>`<option value="${i}" ${i===Math.max(pref,0)?"selected":""}>${v.name.replace("Microsoft ","")}</option>`).join("");
+  $("#voiceNote").textContent = find(/andrew/i) >= 0 ? "" : "Andrew not found: open this file in Microsoft Edge for the Andrew voice.";
+}
+$("#voice").addEventListener("change", () => { try { localStorage.setItem("explainer-voice", voices[+$("#voice").value].name); } catch(e) {} });
+$("#rate").addEventListener("change", () => { try { localStorage.setItem("explainer-rate", $("#rate").value); } catch(e) {} });
+try { const r = localStorage.getItem("explainer-rate"); if (r) $("#rate").value = r; } catch(e) {}
+if (synth){ loadVoices(); synth.onvoiceschanged = loadVoices; }
+else { $("#bPlay").disabled = true; $("#bPlay").textContent = "Audio not supported in this browser"; }
+
+function clearHl(){ document.querySelectorAll(".say span.on").forEach(s=>s.classList.remove("on")); }
+function speakSentence(){
+  const parts = sentences(STEPS[idx].say);
+  if (!playing) return;
+  if (sentIdx >= parts.length){
+    clearHl();
+    if ($("#auto").checked && !STEPS[idx].tryit && idx < STEPS.length-1){ setTimeout(()=>{ if(playing){ go(idx+1); sentIdx=0; speakSentence(); } }, 700); }
+    else { stop(); sentIdx = 0; if (STEPS[idx].tryit) go(idx, true); }
+    return;
+  }
+  clearHl(); const el = document.getElementById(`w${idx}_${sentIdx}`); if (el) el.classList.add("on");
+  const u = window.__u = new SpeechSynthesisUtterance(spoken(parts[sentIdx]));
+  u.rate = +$("#rate").value; const v = voices[+$("#voice").value]; if (v) u.voice = v;
+  const me = u; u.onend = () => { if (playing && me === window.__u) { sentIdx++; speakSentence(); } };
+  u.onerror = e => { if (playing && me === window.__u && !/interrupted|canceled/.test(e.error)) { stop(); $("#voiceNote").textContent = "The voice could not play. Try another voice, or open this page in Microsoft Edge."; } };
+  synth.speak(u);
+}
+function play(){ if(!synth) return; synth.cancel(); playing = true; if (over) { go(idx+1); } $("#bPlay").textContent = "⏸ Pause"; speakSentence(); }
+function playFrom(i){ stop(); go(i); play(); }
+function stop(){ playing = false; if (synth) synth.cancel(); clearHl(); $("#bPlay").textContent = "▶ Play narration"; }
+$("#bPlay").onclick = () => playing ? stop() : play();
+$("#bStop").onclick = stop;
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight"){ stop(); go(idx+1); }
+  if (e.key === "ArrowLeft"){ stop(); go(idx-1); }
+  if (e.key === " "){ e.preventDefault(); playing ? stop() : play(); }
+});
+
+drawChart(); render(); go(0);
+</script>
+</body>
+</html>

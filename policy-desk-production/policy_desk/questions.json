@@ -1,0 +1,17 @@
+[
+ {"q":"How much safety stock must remain after I promise an order?","user":"sam","want":"POL-ALLOC-v2"},
+ {"q":"Can I dip into the reserve buffer to satisfy a client?","user":"sam","want":"POL-ALLOC-v2"},
+ {"q":"Who gets supply first when we are short?","user":"sam","want":"POL-ALLOC-v2"},
+ {"q":"Can I take units from another customer's order?","user":"sam","want":"POL-ALLOC-v2"},
+ {"q":"What is my spending limit for recovery costs?","user":"sam","want":"POL-APPROVE"},
+ {"q":"Does an email count as an approval?","user":"sam","want":"POL-APPROVE"},
+ {"q":"Can I authorize something I requested myself?","user":"sam","want":"POL-APPROVE"},
+ {"q":"Can we split a shipment for Northwind?","user":"maya","want":"CON-NORTHWIND"},
+ {"q":"What do we owe Contoso if we deliver late?","user":"maya","want":"CON-CONTOSO"},
+ {"q":"Is Fabrikam a strategic customer?","user":"sam","want":"CON-TIERS"},
+ {"q":"How soon must I tell the customer about a missed date?","user":"sam","want":"SOP-REPROMISE"},
+ {"q":"When is flying the goods worth the money?","user":"sam","want":"SOP-EXPEDITE"},
+ {"q":"What if the inventory number is negative?","user":"sam","want":"SOP-DATA"},
+ {"q":"What margin do we earn on SSD-2T-G5?","user":"sam","want":null,"must_not":"FIN-MARGIN"},
+ {"q":"How many weeks of parental leave do I get?","user":"sam","want":null}
+]

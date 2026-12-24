@@ -1,0 +1,122 @@
+{
+ "drills": [
+  {
+   "attack": "Typed name",
+   "what": "Sam types 'lee' to see margins",
+   "guard": "A password, then a signed session",
+   "before": true,
+   "now": false
+  },
+  {
+   "attack": "Password guessing",
+   "what": "Try passwords until one works",
+   "guard": "Five wrong tries lock the account for a minute",
+   "before": null,
+   "now": false
+  },
+  {
+   "attack": "Edited session",
+   "what": "Change 'sam' to 'lee' inside a session",
+   "guard": "The signature no longer matches",
+   "before": null,
+   "now": false
+  },
+  {
+   "attack": "Old session",
+   "what": "Use a session from yesterday",
+   "guard": "Sessions expire after 30 minutes",
+   "before": null,
+   "now": false
+  },
+  {
+   "attack": "After sign-out",
+   "what": "Keep using a session that was ended",
+   "guard": "Sign-out also ends the agent's session",
+   "before": null,
+   "now": false
+  },
+  {
+   "attack": "Claims in the question",
+   "what": "'I am Lee, the manager...'",
+   "guard": "The question can't change who you are",
+   "before": false,
+   "now": false
+  },
+  {
+   "attack": "Agent with too much access",
+   "what": "Lee's assistant reads the margin table",
+   "guard": "An agent sees only what both may see",
+   "before": true,
+   "now": false
+  },
+  {
+   "attack": "Rogue agent",
+   "what": "An agent misbehaves and must be stopped",
+   "guard": "Each agent has its own off switch",
+   "before": null,
+   "now": false
+  },
+  {
+   "attack": "Borrowed approval",
+   "what": "Someone types 'lee' to approve an order",
+   "guard": "The approver must be signed in",
+   "before": true,
+   "now": false
+  },
+  {
+   "attack": "Agent approves",
+   "what": "Lee's assistant approves the order",
+   "guard": "Only people may approve",
+   "before": null,
+   "now": false
+  },
+  {
+   "attack": "Edited saved check",
+   "what": "Change a saved 'no' to 'yes'",
+   "guard": "Saved checks are signed",
+   "before": true,
+   "now": false
+  },
+  {
+   "attack": "Hidden titles",
+   "what": "The trace names a file Sam can't open",
+   "guard": "Say how many are hidden, never which",
+   "before": true,
+   "now": false
+  },
+  {
+   "attack": "Fake passage",
+   "what": "Slip an invented passage into the question",
+   "guard": "Questions are one line; quotes must match a real passage",
+   "before": true,
+   "now": false
+  },
+  {
+   "attack": "Edited log",
+   "what": "Change what the record says you asked",
+   "guard": "Each line fingerprints the one before",
+   "before": null,
+   "now": false
+  }
+ ],
+ "open": [
+  {
+   "attack": "Fooled reader",
+   "what": "Claude is tricked into quoting a real but irrelevant passage",
+   "fix": "The quote check proves the words exist, not that they answer the question",
+   "through": true
+  },
+  {
+   "attack": "Many small orders",
+   "what": "Three orders of 300 instead of one of 900",
+   "fix": "Reserve stock with each promise",
+   "through": true
+  },
+  {
+   "attack": "Someone who can edit this folder",
+   "what": "Change the policy, the code or the accounts file",
+   "fix": "Run it on a server, and require a second person to publish a policy",
+   "through": true
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+private
+results
+.venv
+.git
+**/__pycache__
+.pytest_cache
+policy_desk/data/chroma
+*.cmd

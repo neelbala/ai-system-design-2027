@@ -1,0 +1,6 @@
+{
+ "_note": "Most the desk may spend on Claude in a day, in US dollars, as reported by Claude Code. On a Claude plan this is an estimate of usage, not a bill.",
+ "desk_per_day": 2.00,
+ "person_per_day": 0.50,
+ "second_opinion": false
+}

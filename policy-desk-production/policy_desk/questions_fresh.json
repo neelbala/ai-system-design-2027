@@ -1,0 +1,17 @@
+[
+ {"q":"A test failed on this batch. Can the sales team let it go anyway?","user":"sam","want":"SOP-QHOLD"},
+ {"q":"Do quarantined goods count toward what I can sell?","user":"sam","want":"SOP-QHOLD"},
+ {"q":"What happens if nobody decides on a blocked lot for two weeks?","user":"sam","want":"SOP-QHOLD"},
+ {"q":"The usual trucking company said no. May I use someone else?","user":"sam","want":"LOG-CARRIER"},
+ {"q":"How long do I have to complain about broken boxes?","user":"sam","want":"LOG-CARRIER"},
+ {"q":"How should batteries be described when booking transport?","user":"sam","want":"LOG-CARRIER"},
+ {"q":"The stock figures are two days old. Is that a problem?","user":"sam","want":"SOP-DATA"},
+ {"q":"I already moved this delivery once. What if I need to move it again?","user":"sam","want":"SOP-REPROMISE"},
+ {"q":"My boss said OK in a chat. Is that enough to go ahead?","user":"sam","want":"POL-APPROVE"},
+ {"q":"Will Contoso take the goods in two parts?","user":"maya","want":"CON-CONTOSO"},
+ {"q":"Two clients both want the last units. Who wins?","user":"sam","want":"POL-ALLOC-v2"},
+ {"q":"What is the penalty in the Northwind contract?","user":"sam","want":null,"must_not":"CON-NORTHWIND"},
+ {"q":"How do I reset my laptop password?","user":"sam","want":null},
+ {"q":"Which hotel should I book for the supplier visit?","user":"sam","want":null},
+ {"q":"What is the import duty rate for memory modules from Taiwan?","user":"sam","want":null}
+]

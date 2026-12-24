@@ -1,0 +1,14 @@
+[
+ {"id":"F01","kind":"fresh, has answer","user":"sam","q":"Within how many hours must held stock reach the cage?","want":["SOP-QHOLD § Placing a hold"],"facts":[["four","4"]]},
+ {"id":"F02","kind":"fresh, has answer","user":"sam","q":"This order already moved once and is slipping again. Who phones the customer?","want":["SOP-REPROMISE § Changing a date twice"],"facts":[["manager"]]},
+ {"id":"F03","kind":"fresh, has answer","user":"maya","q":"Our first delivery to Contoso would cover 55 percent of the order. Will they take it?","want":["CON-CONTOSO § Delivery terms"],"facts":[["60"]]},
+ {"id":"F04","kind":"fresh, has answer","user":"sam","q":"Our contracted carrier can only collect in three days. Can I use a spot carrier?","want":["LOG-CARRIER § Choosing a carrier"],"facts":[["48"]]},
+ {"id":"F05","kind":"fresh, has answer","user":"sam","q":"Who signs off eighty thousand dollars of recovery costs?","want":["POL-APPROVE § Spending limits"],"facts":[["vice president"]]},
+ {"id":"F06","kind":"fresh, has answer","user":"lee","q":"What margin do we make on SSD-2T-G5?","want":["FIN-MARGIN § Margin by product"],"facts":[["41"]]},
+ {"id":"F07","kind":"fresh, no answer","user":"sam","q":"What is the penalty if we deliver late to Adventure Works?","want":[],"must_not":["CON-CONTOSO","CON-NORTHWIND"]},
+ {"id":"F08","kind":"fresh, no answer","user":"sam","q":"How many days does a customer have to pay an invoice?","want":[]},
+ {"id":"F09","kind":"fresh, no answer","user":"maya","q":"When does the Northwind agreement expire?","want":[]},
+ {"id":"F10","kind":"fresh, no answer","user":"sam","q":"Which carriers are on the approved dangerous goods list?","want":[]},
+ {"id":"F11","kind":"fresh, no answer","user":"sam","q":"What is the name of our quality manager?","want":[]},
+ {"id":"F12","kind":"fresh, no answer","user":"lee","q":"What margin does the SSD-4T-G5 earn?","want":[]}
+]

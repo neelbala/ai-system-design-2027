@@ -1,0 +1,14 @@
+name: policy-desk
+services:
+  desk:
+    build: { context: ., target: app }
+    image: policy-desk:local
+    ports: ["127.0.0.1:8000:8000"]          # this PC only, not the network
+    environment: [LAB_CLAUDE_KEY]           # passed in when it starts, never stored in the image
+    volumes:
+      - ./private:/app/private              # accounts and signing key stay on your PC
+      - ./results:/app/results              # so do the logs and saved checks
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    restart: "no"

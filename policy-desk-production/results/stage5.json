@@ -1,0 +1,431 @@
+{
+ "table": [
+  [
+   "Earlier 42",
+   "40 of 42",
+   "40 of 42"
+  ],
+  [
+   "  has an answer",
+   "26 of 28",
+   "26 of 28"
+  ],
+  [
+   "  no answer",
+   "14 of 14",
+   "14 of 14"
+  ],
+  [
+   "New 12 (the fair test)",
+   "11 of 12",
+   "11 of 12"
+  ],
+  [
+   "  has an answer",
+   "5 of 6",
+   "5 of 6"
+  ],
+  [
+   "  no answer",
+   "6 of 6",
+   "6 of 6"
+  ]
+ ],
+ "calls": {
+  "haiku": {
+   "n": 0,
+   "cost": 0,
+   "typical": null,
+   "reported": true
+  },
+  "sonnet": {
+   "n": 0,
+   "cost": 0,
+   "typical": null,
+   "reported": true
+  }
+ },
+ "errors": 0,
+ "no_second": 0,
+ "rescued": [],
+ "rows": [
+  {
+   "id": "Q01",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q02",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q03",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q04",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q05",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q06",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q07",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q08",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q09",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q10",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q11",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q12",
+   "pass": false,
+   "stage": "Second check",
+   "why": "left out SOP-QHOLD § Customer orders that depend on a held lot: The passages address held lots and re-promise procedures but do not explicitly address the specific scenario of parts failing inspection.",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "Q13",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q14",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q15",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q16",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q17",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q18",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q19",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q20",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q21",
+   "pass": false,
+   "stage": "Second check",
+   "why": "left out POL-ALLOC-v2 § Using safety stock for a customer order: The question asks about allocation policy version 3, but the passages only contain rules from POL-ALLOC-v2.",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "Q22",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "Q23",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "Q24",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "Q25",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "Q26",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "Q27",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "Q28",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "Q29",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": null
+  },
+  {
+   "id": "Q30",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "F01",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "F02",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "F03",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "F04",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "F05",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "F06",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "F07",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "F08",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "F09",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "F10",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "F11",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "F12",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "G01",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "G02",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "G03",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "G04",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "G05",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku"
+  },
+  {
+   "id": "G06",
+   "pass": false,
+   "stage": "Not-found check",
+   "why": "said 'not found', but the rule exists. Best match scored 0.247, below the 0.25 minimum",
+   "route": null
+  },
+  {
+   "id": "G07",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "G08",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "G09",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "G10",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "G11",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  },
+  {
+   "id": "G12",
+   "pass": true,
+   "stage": "",
+   "why": "",
+   "route": "haiku and sonnet agree"
+  }
+ ]
+}

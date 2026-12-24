@@ -1,0 +1,128 @@
+{
+ "engine": "v2: sentence model + Chroma",
+ "k": 3,
+ "cutoff": 0.25,
+ "score": 21,
+ "rows": [
+  {
+   "id": "Q01",
+   "pass": true
+  },
+  {
+   "id": "Q02",
+   "pass": true
+  },
+  {
+   "id": "Q03",
+   "pass": true
+  },
+  {
+   "id": "Q04",
+   "pass": true
+  },
+  {
+   "id": "Q05",
+   "pass": true
+  },
+  {
+   "id": "Q06",
+   "pass": true
+  },
+  {
+   "id": "Q07",
+   "pass": true
+  },
+  {
+   "id": "Q08",
+   "pass": true
+  },
+  {
+   "id": "Q09",
+   "pass": true
+  },
+  {
+   "id": "Q10",
+   "pass": true
+  },
+  {
+   "id": "Q11",
+   "pass": true
+  },
+  {
+   "id": "Q12",
+   "pass": true
+  },
+  {
+   "id": "Q13",
+   "pass": true
+  },
+  {
+   "id": "Q14",
+   "pass": false
+  },
+  {
+   "id": "Q15",
+   "pass": true
+  },
+  {
+   "id": "Q16",
+   "pass": true
+  },
+  {
+   "id": "Q17",
+   "pass": true
+  },
+  {
+   "id": "Q18",
+   "pass": true
+  },
+  {
+   "id": "Q19",
+   "pass": true
+  },
+  {
+   "id": "Q20",
+   "pass": true
+  },
+  {
+   "id": "Q21",
+   "pass": true
+  },
+  {
+   "id": "Q22",
+   "pass": false
+  },
+  {
+   "id": "Q23",
+   "pass": false
+  },
+  {
+   "id": "Q24",
+   "pass": false
+  },
+  {
+   "id": "Q25",
+   "pass": false
+  },
+  {
+   "id": "Q26",
+   "pass": false
+  },
+  {
+   "id": "Q27",
+   "pass": false
+  },
+  {
+   "id": "Q28",
+   "pass": false
+  },
+  {
+   "id": "Q29",
+   "pass": true
+  },
+  {
+   "id": "Q30",
+   "pass": false
+  }
+ ]
+}

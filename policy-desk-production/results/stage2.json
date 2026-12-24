@@ -1,0 +1,296 @@
+{
+ "table": [
+  [
+   "Original 30",
+   "21 of 30",
+   "23 of 30",
+   "28 of 30"
+  ],
+  [
+   "  has an answer",
+   "20 of 22",
+   "22 of 22",
+   "20 of 22"
+  ],
+  [
+   "  no answer",
+   "1 of 8",
+   "1 of 8",
+   "8 of 8"
+  ],
+  [
+   "Fresh 12 (the fair test)",
+   "6 of 12",
+   "6 of 12",
+   "12 of 12"
+  ],
+  [
+   "  has an answer",
+   "6 of 6",
+   "6 of 6",
+   "6 of 6"
+  ],
+  [
+   "  no answer",
+   "0 of 6",
+   "0 of 6",
+   "6 of 6"
+  ]
+ ],
+ "calls": 0,
+ "errors": 0,
+ "rows": [
+  {
+   "id": "Q01",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q02",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q03",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q04",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q05",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q06",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q07",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q08",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q09",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q10",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q11",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q12",
+   "pass": false,
+   "stage": "Second check",
+   "why": "left out SOP-QHOLD § Customer orders that depend on a held lot: The passages address held lots and re-promise procedures but do not explicitly address the specific scenario of parts failing inspection."
+  },
+  {
+   "id": "Q13",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q14",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q15",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q16",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q17",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q18",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q19",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q20",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q21",
+   "pass": false,
+   "stage": "Second check",
+   "why": "left out POL-ALLOC-v2 § Using safety stock for a customer order: The question asks about allocation policy version 3, but the passages only contain rules from POL-ALLOC-v2."
+  },
+  {
+   "id": "Q22",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q23",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q24",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q25",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q26",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q27",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q28",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q29",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "Q30",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F01",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F02",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F03",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F04",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F05",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F06",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F07",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F08",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F09",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F10",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F11",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  },
+  {
+   "id": "F12",
+   "pass": true,
+   "stage": "",
+   "why": ""
+  }
+ ]
+}

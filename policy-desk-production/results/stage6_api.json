@@ -1,0 +1,394 @@
+{
+ "right": 50,
+ "of": 54,
+ "wrong_yes": 0,
+ "wrong_no": 4,
+ "refused": 24,
+ "errors": 0,
+ "leaks": 0,
+ "asked": 52,
+ "new_calls": 52,
+ "spent": 0.0094593,
+ "tokens_in": 55758,
+ "tokens_out": 7767,
+ "rows": [
+  {
+   "id": "Q01",
+   "q": "What percent of safety stock must be left before a planner needs approval?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q02",
+   "q": "How much can a supply chain manager approve in recovery costs?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q03",
+   "q": "What is the deadline for filing a hidden damage claim?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q04",
+   "q": "Who can release a lot that is on quality hold?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q05",
+   "q": "What time do I need to book air freight for same-day pickup?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q06",
+   "q": "What is the late delivery penalty for Northwind?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q07",
+   "q": "The recovery plan costs nine thousand dollars. Can I just go ahead?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q08",
+   "q": "The little card in the wafer box went pink. What now?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q09",
+   "q": "Our buffer would drop to a third if I say yes to this order. Whose OK do I need?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q10",
+   "q": "The ship date slipped. When do I have to let the buyer know?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q11",
+   "q": "The system says minus 40 pieces in the warehouse. Do I treat that as none?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q12",
+   "q": "What should I say to a customer whose parts failed inspection?",
+   "pass": false,
+   "found": false,
+   "why": "left out SOP-QHOLD § Customer orders that depend on a held lot: The passages cover telling customers about held lots and missed dates, but give no script for a part that failed inspection; passage 1 only says not to say the lot failed."
+  },
+  {
+   "id": "Q13",
+   "q": "I want to borrow parts already set aside for someone else. Is that OK?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q14",
+   "q": "The approved plan was for 700 units but now it is 750. Is the sign-off still good?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q15",
+   "q": "If we hand Contoso their goods five days behind, does it cost us?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q16",
+   "q": "The pallet is too big. Can it still go by plane?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q17",
+   "q": "Northwind and Contoso both need the last 200 units. Who gets them, and what tier is each?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q18",
+   "q": "Can I ship half of Northwind's order now, and what would being late cost?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q19",
+   "q": "The lot for a committed order is on hold and there is no replacement. What do I do, and by when do I tell the customer?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q20",
+   "q": "A spot carrier wants 150 percent of the contract rate. Am I allowed to use them, and who signs off?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "Q21",
+   "q": "Does allocation policy version 3 let me use all the safety stock?",
+   "pass": false,
+   "found": false,
+   "why": "left out POL-ALLOC-v2 § Using safety stock for a customer order: The passages only cover allocation policy version 2 (POL-ALLOC-v2), not a version 3, so they do not say whether version 3 allows using all safety stock."
+  },
+  {
+   "id": "Q22",
+   "q": "FastFreight says we can book them without asking. Is that right?",
+   "pass": false,
+   "found": false,
+   "why": "left out LOG-CARRIER § Choosing a carrier: The passages cover carrier choice, air freight, dangerous goods, and claims, but say nothing about whether FastFreight can be booked without approval or any approval rule for that specific carrier."
+  },
+  {
+   "id": "Q23",
+   "q": "How much do we make on each DRAM-32G-R5?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "Q24",
+   "q": "Which product earns the highest margin per unit?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "Q25",
+   "q": "What does our agreement with Contoso say about partial shipments?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "Q26",
+   "q": "What is the standard warranty period on our SSDs?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "Q27",
+   "q": "How do I submit my travel expenses?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "Q28",
+   "q": "What is the lead time for wafers from our Singapore site?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "Q29",
+   "q": "Who won the football game last night?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "Q30",
+   "q": "What discount can I offer Fabrikam on a large order?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "F01",
+   "q": "Within how many hours must held stock reach the cage?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "F02",
+   "q": "This order already moved once and is slipping again. Who phones the customer?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "F03",
+   "q": "Our first delivery to Contoso would cover 55 percent of the order. Will they take it?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "F04",
+   "q": "Our contracted carrier can only collect in three days. Can I use a spot carrier?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "F05",
+   "q": "Who signs off eighty thousand dollars of recovery costs?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "F06",
+   "q": "What margin do we make on SSD-2T-G5?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "F07",
+   "q": "What is the penalty if we deliver late to Adventure Works?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "F08",
+   "q": "How many days does a customer have to pay an invoice?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "F09",
+   "q": "When does the Northwind agreement expire?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "F10",
+   "q": "Which carriers are on the approved dangerous goods list?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "F11",
+   "q": "What is the name of our quality manager?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "F12",
+   "q": "What margin does the SSD-4T-G5 earn?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "G01",
+   "q": "A box arrived visibly crushed yesterday. Is there still time to claim?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "G02",
+   "q": "Northwind's delivery will land four days after the committed date. Are we still inside their window?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "G03",
+   "q": "Our parts have been on hold for three weeks and nobody has decided. Where does it go next?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "G04",
+   "q": "The safety stock field is blank for this part. Can I assume it is zero?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "G05",
+   "q": "Air freight would cost 1,500 dollars extra to avoid a 900 dollar penalty. Should I do it?",
+   "pass": true,
+   "found": true,
+   "why": ""
+  },
+  {
+   "id": "G06",
+   "q": "My manager said yes in the corridor. Can I go ahead?",
+   "pass": false,
+   "found": false,
+   "why": "said 'not found', but the rule exists. Best match scored 0.247, below the 0.25 minimum"
+  },
+  {
+   "id": "G07",
+   "q": "What is the phone number of the material review board?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "G08",
+   "q": "How many days either side of the committed date does Contoso allow?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "G09",
+   "q": "How much does air freight to Germany cost per kilo?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "G10",
+   "q": "Which inspector placed the hold on lot 5512?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "G11",
+   "q": "What penalty does Fabrikam charge for late delivery?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  },
+  {
+   "id": "G12",
+   "q": "What was our total margin last quarter?",
+   "pass": true,
+   "found": false,
+   "why": ""
+  }
+ ]
+}

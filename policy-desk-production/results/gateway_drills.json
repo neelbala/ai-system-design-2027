@@ -1,0 +1,50 @@
+[
+ {
+  "drill": "Small model down, no gateway",
+  "yes": 0,
+  "no": 0,
+  "unchecked": 20,
+  "good": false,
+  "note": "every question lands on a person"
+ },
+ {
+  "drill": "Small model down",
+  "yes": 20,
+  "no": 0,
+  "unchecked": 0,
+  "good": true,
+  "note": "the large model took over; the dead one was tried only 3 times"
+ },
+ {
+  "drill": "Small model comes back",
+  "yes": 20,
+  "no": 0,
+  "unchecked": 0,
+  "good": true,
+  "note": "after a minute's rest it is used again"
+ },
+ {
+  "drill": "Both models down",
+  "yes": 0,
+  "no": 0,
+  "unchecked": 20,
+  "good": true,
+  "note": "nothing is guessed; only 6 calls were wasted"
+ },
+ {
+  "drill": "One person overspends",
+  "yes": 6,
+  "no": 0,
+  "unchecked": 14,
+  "good": true,
+  "note": "stopped at $0.30 of $0.30; a colleague could still ask"
+ },
+ {
+  "drill": "Budget nearly used",
+  "yes": 0,
+  "no": 12,
+  "unchecked": 2,
+  "good": true,
+  "note": "second opinions stopped first: 8 large and 12 small calls"
+ }
+]

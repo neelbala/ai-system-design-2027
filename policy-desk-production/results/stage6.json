@@ -1,0 +1,65 @@
+{
+ "questions": 54,
+ "versions": [
+  {
+   "name": "Search only",
+   "note": "3 passages, no reader",
+   "right": 31,
+   "of": 54,
+   "wrong_yes": 22,
+   "wrong_no": 1,
+   "refused": 2,
+   "cost": 0.0,
+   "per_right": 0.0,
+   "per_1000": 0.0,
+   "seconds": 0.0
+  },
+  {
+   "name": "Haiku + Sonnet",
+   "note": "through Claude Code",
+   "right": 51,
+   "of": 54,
+   "wrong_yes": 0,
+   "wrong_no": 3,
+   "refused": 23,
+   "cost": 1.7060357272727273,
+   "per_right": 0.03345168092691622,
+   "per_1000": 31.59325420875421,
+   "seconds": 5.5
+  },
+  {
+   "name": "Haiku",
+   "note": "through Claude Code",
+   "right": 51,
+   "of": 54,
+   "wrong_yes": 0,
+   "wrong_no": 3,
+   "refused": 23,
+   "cost": 0.9006967272727272,
+   "per_right": 0.017660720142602494,
+   "per_1000": 16.679569023569023,
+   "seconds": 5.5
+  },
+  {
+   "name": "Haiku, direct",
+   "note": "through the API",
+   "right": 50,
+   "of": 54,
+   "wrong_yes": 0,
+   "wrong_no": 4,
+   "refused": 24,
+   "cost": 0.0094593,
+   "per_right": 0.00018918600000000001,
+   "per_1000": 0.17517222222222223,
+   "seconds": 1.33
+  }
+ ],
+ "differ": [
+  "Q22"
+ ],
+ "recorded": {
+  "haiku": 11,
+  "sonnet": 21,
+  "api": 52
+ }
+}

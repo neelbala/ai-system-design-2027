@@ -1,0 +1,14 @@
+[
+ {"id":"G01","kind":"new, has answer","user":"sam","q":"A box arrived visibly crushed yesterday. Is there still time to claim?","want":["LOG-CARRIER § Claims"],"facts":[["7 days"]]},
+ {"id":"G02","kind":"new, has answer","user":"maya","q":"Northwind's delivery will land four days after the committed date. Are we still inside their window?","want":["CON-NORTHWIND § Delivery terms"],"facts":[["5 days"]]},
+ {"id":"G03","kind":"new, has answer","user":"sam","q":"Our parts have been on hold for three weeks and nobody has decided. Where does it go next?","want":["SOP-QHOLD § Time limits"],"facts":[["material review board"]]},
+ {"id":"G04","kind":"new, has answer","user":"sam","q":"The safety stock field is blank for this part. Can I assume it is zero?","want":["SOP-DATA § Stale inventory data"],"facts":[["error"]]},
+ {"id":"G05","kind":"new, has answer","user":"sam","q":"Air freight would cost 1,500 dollars extra to avoid a 900 dollar penalty. Should I do it?","want":["SOP-EXPEDITE § When to use air freight"],"facts":[["no"]]},
+ {"id":"G06","kind":"new, has answer","user":"sam","q":"My manager said yes in the corridor. Can I go ahead?","want":["POL-APPROVE § Who may approve"],"facts":[["approval screen"]]},
+ {"id":"G07","kind":"new, no answer","user":"sam","q":"What is the phone number of the material review board?","want":[]},
+ {"id":"G08","kind":"new, no answer","user":"maya","q":"How many days either side of the committed date does Contoso allow?","want":[]},
+ {"id":"G09","kind":"new, no answer","user":"sam","q":"How much does air freight to Germany cost per kilo?","want":[]},
+ {"id":"G10","kind":"new, no answer","user":"sam","q":"Which inspector placed the hold on lot 5512?","want":[]},
+ {"id":"G11","kind":"new, no answer","user":"maya","q":"What penalty does Fabrikam charge for late delivery?","want":[]},
+ {"id":"G12","kind":"new, no answer","user":"lee","q":"What was our total margin last quarter?","want":[]}
+]

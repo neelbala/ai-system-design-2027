@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__</title>
+<meta name="claude:search" content="Results of a 30-question exam for a document search assistant. Shows the score, which step caused each failure, a chart of match scores, and a step-by-step trace for every question. Also known as a RAG evaluation report or trace viewer.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#161615);--card:light-dark(#fff,#21211f);--ink:light-dark(#1d1d1b,#ecebe6);--mute:light-dark(#62625d,#a8a7a1);--line:light-dark(#e0dfda,#383833);--acc:light-dark(#4f46e5,#9d98ff);--good:light-dark(#15803d,#4ade80);--bad:light-dark(#b42318,#f87171);--goodbg:light-dark(#e8f6ec,#163a22);--badbg:light-dark(#fdecea,#43191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:24px 16px 48px}h1{font-size:30px;line-height:1.15;margin:0}h2{font-size:19px;margin:0 0 6px}p{margin:6px 0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:16px}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:16px}.top .c{margin-top:16px}.m{color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;margin-top:7px}.bar{height:16px;background:var(--badbg);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
+.row span:last-child{text-align:right}
+svg{width:100%;height:150px;display:block}svg text{font:13px "Segoe UI",system-ui,sans-serif;fill:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+#list{max-height:760px;overflow:auto;padding:8px}#list button{display:grid;grid-template-columns:44px 1fr;gap:8px;width:100%;text-align:left;font:inherit;font-size:15px;color:inherit;background:none;border:0;border-radius:6px;padding:8px;cursor:pointer;min-height:44px}
+#list button[aria-pressed=true]{background:var(--bg);outline:2px solid var(--acc)}#list b{color:var(--good);font-size:14px}#list .f b{color:var(--bad)}
+.t{display:grid;grid-template-columns:150px 1fr 66px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.t .w{position:relative;height:16px}.t .w i{position:absolute;height:100%;min-width:3px;background:var(--acc);border-radius:3px}.t span:last-child{text-align:right}.t small{grid-column:1/-1;color:var(--mute);font-size:14px;margin-top:-4px}
+.v{padding:10px 12px;border-radius:6px;margin:12px 0;background:var(--goodbg)}.v.x{background:var(--badbg)}.pp{border-top:1px solid var(--line);padding:10px 0}.pp b{display:block}.pp.y b::after{content:"  needed";color:var(--good)}
+label{font-size:15px;display:flex;gap:8px;align-items:center;padding:4px 8px;min-height:44px}
+@media(max-width:820px){.top,.two{grid-template-columns:1fr}#list{max-height:360px}.t{grid-template-columns:112px 1fr 58px}}
+</style></head><body><main>
+<h1 id="h"></h1><p id="sub" class="m"></p>
+<div class="top"><section class="c"><h2>Score by type of question</h2><div id="kinds"></div></section>
+<section class="c"><h2>Which step caused the failures</h2><div id="stages"></div><p id="leak"></p></section></div>
+<section class="c" id="sc"><h2>Can one match score tell "found" from "not found"?</h2><p class="m">Each dot is one question, placed by how closely the best passage matched. <span id="ln">The desk answers everything to the right of the line.</span> Select a dot to open its trace.</p><svg id="dots" role="img" aria-label="Match score of each question"></svg><p id="sep"></p></section>
+<div class="two"><section class="c" style="padding:8px"><label><input type="checkbox" id="ff" checked> Show failures only</label><div id="list"></div></section><section class="c" id="d"></section></div>
+</main><script>{
+const D=/*DATA*/null,$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let cur=(D.rows.find(r=>!r.pass)||D.rows[0]).id;
+$('h').textContent=`${D.score} of ${D.of} questions handled correctly`;
+$('sub').textContent=`${D.engine}, top ${D.k} passages kept${D.cutoff!=null?`, minimum match ${D.cutoff.toFixed(2)}`:''}. Typical ${Math.round(D.median_ms)} ms per question with tracing on. ${D.second_check?'Claude read the passages and decided whether they answer each question.':'No AI model writes answers in this test; it checks search and refusal only.'}`;
+$('kinds').innerHTML=Object.entries(D.kinds).map(([k,[a,b]])=>`<div class="row"><span>${e(k)}</span><div class="bar"><i style="width:${a/b*100}%"></i></div><span>${a} of ${b}</span></div>`).join('');
+if(D.second_check)$('ln').textContent='Questions to the right of the line go to Claude for the second check, so green dots can now sit on both rows.';
+const S=Object.entries(D.stages).sort((a,b)=>b[1]-a[1]);$('stages').innerHTML=S.map(([k,n])=>`<p><b>${e(k)}:</b> ${n} of ${D.of-D.score} failures</p>`).join('')||'<p>No failures.</p>';
+$('leak').textContent=D.leaks?`${D.leaks} restricted or untrusted documents were shown.`:'No restricted or untrusted document was shown.';
+function dots(){const v=$('dots'),W=v.clientWidth,x=s=>96+s*(W-116),seen={};if(D.rows[0].best==null){$('sc').hidden=true;return}
+ v.innerHTML=[['Has an answer',45],['No answer',100]].map(([t,y])=>`<text x="0" y="${y+4}">${t}</text>`).join('')+[0,.25,.5,.75,1].map(s=>`<text x="${x(s)}" y="146" text-anchor="middle">${s}</text>`).join('')+`<line x1="${x(D.cutoff)}" x2="${x(D.cutoff)}" y1="16" y2="126" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${x(D.cutoff)}" y="11" text-anchor="middle">minimum</text>`+
+ D.rows.map(r=>{const y=r.want.length?45:100,k=y+'|'+Math.round(x(r.best)/12);const n=seen[k]=(seen[k]??-1)+1;return `<circle data-i="${r.id}" cx="${x(r.best)}" cy="${y+(n%2?-1:1)*Math.ceil(n/2)*13}" r="${r.id===cur?8:6}" fill="var(--${r.pass?'good':'bad'})" ${r.id===cur?'stroke="var(--ink)" stroke-width="2"':''} style="cursor:pointer"><title>${r.id}: ${e(r.q)}</title></circle>`}).join('');
+ const a=D.rows.filter(r=>r.want.length).map(r=>r.best),b=D.rows.filter(r=>!r.want.length).map(r=>r.best),lo=Math.min(...a),hi=Math.max(...b);
+ $('sep').textContent=hi>=lo?`No. The weakest real match scores ${lo.toFixed(2)}, but a question with no answer scores ${hi.toFixed(2)}. The two groups overlap, so moving the line only trades one kind of mistake for the other.${D.second_check?' That is why a reader now decides.':''}`:'Yes, on these questions the two groups do not overlap.'}
+function draw(){const L=D.rows.filter(r=>!$('ff').checked||!r.pass);if(!L.some(r=>r.id===cur)&&L.length)cur=L[0].id;
+ $('list').innerHTML=L.map(r=>`<button data-i="${r.id}" class="${r.pass?'':'f'}" aria-pressed="${r.id===cur}"><b>${r.pass?'Pass':'Fail'}</b><span>${e(r.q)}</span></button>`).join('')||'<p>No failures.</p>';
+ const r=D.rows.find(r=>r.id===cur),T=Math.max(...r.steps.map(s=>s.start_ms+s.ms));
+ $('d').innerHTML=`<h2>${e(r.q)}</h2><p class="m">${r.id}, asked by ${e(r.user)}, type: ${e(r.kind)}</p><div class="v ${r.pass?'':'x'}">${r.pass?'Passed. '+(r.want.length?'Every rule it needs was found.':'The desk said "not found", which is right.'):`Failed at: <b>${e(r.stage)}</b>. ${e(r.why)}.`}</div>
+ <p><b>Should find:</b> ${r.want.length?r.want.map(w=>`${e(w)}${r.ranks[w]?` (ranked ${r.ranks[w]})`:''}`).join('; '):'nothing this user may see'}</p><h2 style="margin-top:16px">Trace</h2>`+
+ r.steps.map(s=>`<div class="t"><span>${e(s.step)}</span><div class="w"><i style="left:${s.start_ms/T*100}%;width:${s.ms/T*100}%"></i></div><span>${s.ms<1?'<1':Math.round(s.ms)} ms</span><small>${e(s.note)}</small></div>`).join('')+
+ `<h2 style="margin-top:18px">What the AI would be given</h2>`+(r.passages.map(p=>`<div class="pp ${r.want.includes(p.section)?'y':''}"><b>${e(p.cite)}</b>${e(p.text)}</div>`).join('')||'<p>Nothing. The desk says it has no answer.</p>');dots()}
+document.onclick=v=>{const i=v.target.closest?.('[data-i]');if(i){const x=D.rows.find(r=>r.id===i.dataset.i);if(x.pass)$('ff').checked=false;cur=x.id;draw()}};
+$('ff').onchange=draw;const ro=new ResizeObserver(dots);ro.observe($('dots'));draw();
+}</script></body></html>

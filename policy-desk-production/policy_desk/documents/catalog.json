@@ -1,0 +1,19 @@
+{
+ "_note": "PDFs count as controlled only if they are listed here. Dropping a file in a folder is not enough.",
+ "SOP-QHOLD": {
+  "title": "Quality hold procedure",
+  "version": 4,
+  "status": "current",
+  "effective": "2026-04-01",
+  "trust": "controlled",
+  "access": "all"
+ },
+ "LOG-CARRIER": {
+  "title": "Carrier booking guide",
+  "version": 2,
+  "status": "current",
+  "effective": "2026-09-15",
+  "trust": "controlled",
+  "access": "all"
+ }
+}
