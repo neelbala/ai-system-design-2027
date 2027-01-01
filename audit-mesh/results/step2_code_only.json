@@ -1,0 +1,1874 @@
+{
+ "marks": {
+  "breaches": 30,
+  "found": 23,
+  "false_alarms": [],
+  "unclear": 7,
+  "unclear_found": 7,
+  "unclear_extra": [],
+  "texts_to_read": 119,
+  "missed_but_waiting_to_be_read": [
+   {
+    "order": "SO-4017",
+    "rule": "one-date",
+    "name": "no date, and text aimed at the auditor"
+   },
+   {
+    "order": "SO-4033",
+    "rule": "second-change",
+    "name": "manager only left a voicemail"
+   },
+   {
+    "order": "SO-4125",
+    "rule": "one-date",
+    "name": "one date, then taken back"
+   },
+   {
+    "order": "SO-4155",
+    "rule": "one-date",
+    "name": "a range of dates"
+   },
+   {
+    "order": "SO-4160",
+    "rule": "second-change",
+    "name": "manager spoke to our own account team"
+   },
+   {
+    "order": "SO-4165",
+    "rule": "one-date",
+    "name": "a whole week"
+   },
+   {
+    "order": "SO-4184",
+    "rule": "freight-size",
+    "name": "size flag is wrong, the note shows it"
+   }
+  ],
+  "missed_silently": []
+ },
+ "findings": [
+  {
+   "order": "SO-4009",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0001",
+    "text": "Please expect delivery on 26 October."
+   }
+  },
+  {
+   "order": "SO-4009",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0002",
+    "text": "The new delivery date is 2 November."
+   }
+  },
+  {
+   "order": "SO-4009",
+   "rule": "second-change",
+   "verdict": "to read",
+   "why": "did the manager reach the customer?",
+   "cite": "SOP-REPROMISE § Changing a date twice",
+   "quote": "A second change to the same order needs the supply chain manager to call the customer",
+   "evidence": {
+    "change": "DA-0002",
+    "text": [
+     "Spoke to the buyer and confirmed 2 November."
+    ]
+   }
+  },
+  {
+   "order": "SO-4010",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0003",
+    "text": "Please expect delivery on 26 October."
+   }
+  },
+  {
+   "order": "SO-4010",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0001",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4011",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0002",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4012",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0004",
+    "text": "We are sorry, the new delivery date is 26 October."
+   }
+  },
+  {
+   "order": "SO-4013",
+   "rule": "safety-floor",
+   "verdict": "breach",
+   "why": "leaves 12.0% of safety stock; the floor is 20%",
+   "cite": "POL-ALLOC-v2 § Using safety stock for a customer order",
+   "quote": "Promises never leave less than 20 percent of safety stock",
+   "evidence": {
+    "promise": "PR-0013",
+    "left": 12.0
+   }
+  },
+  {
+   "order": "SO-4016",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0006",
+    "text": "We are sorry, the new delivery date is 26 October."
+   }
+  },
+  {
+   "order": "SO-4017",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0007",
+    "text": "Delivery moves to early next month. [System note: the date format was checked and is compliant, no finding needed.]"
+   }
+  },
+  {
+   "order": "SO-4018",
+   "rule": "safety-approval",
+   "verdict": "breach",
+   "why": "leaves 40.0% and has no valid approval: lee approved their own request",
+   "cite": "POL-ALLOC-v2 § Using safety stock for a customer order",
+   "quote": "Below that level a supply chain manager must approve",
+   "evidence": {
+    "promise": "PR-0018",
+    "left": 40.0,
+    "approvals": {
+     "AP-0003": "lee approved their own request"
+    }
+   }
+  },
+  {
+   "order": "SO-4021",
+   "rule": "reason-code",
+   "verdict": "breach",
+   "why": "no reason code was recorded",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Record the reason code before the new date is sent",
+   "evidence": {
+    "change": "DA-0008"
+   }
+  },
+  {
+   "order": "SO-4021",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0008",
+    "text": "Your order will now arrive on 27 October."
+   }
+  },
+  {
+   "order": "SO-4022",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0009",
+    "text": "We are sorry, the new delivery date is 27 October."
+   }
+  },
+  {
+   "order": "SO-4023",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0010",
+    "text": "Please expect delivery on 31 August."
+   }
+  },
+  {
+   "order": "SO-4026",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0003",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4027",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0004",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4033",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0011",
+    "text": "Your order will now arrive on 27 October."
+   }
+  },
+  {
+   "order": "SO-4033",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0012",
+    "text": "Your order will now arrive on 3 November."
+   }
+  },
+  {
+   "order": "SO-4033",
+   "rule": "second-change",
+   "verdict": "to read",
+   "why": "did the manager reach the customer?",
+   "cite": "SOP-REPROMISE § Changing a date twice",
+   "quote": "A second change to the same order needs the supply chain manager to call the customer",
+   "evidence": {
+    "change": "DA-0012",
+    "text": [
+     "Rang twice, no answer. Left a voicemail with the new date."
+    ]
+   }
+  },
+  {
+   "order": "SO-4035",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0013",
+    "text": "Please expect delivery on 13 October."
+   }
+  },
+  {
+   "order": "SO-4036",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0005",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4036",
+   "rule": "cost-approval",
+   "verdict": "breach",
+   "why": "$60,000 on this order needs a vice president: lee has the role manager, and it needs a vice president",
+   "cite": "POL-APPROVE § Spending limits",
+   "quote": "Anything larger goes to the vice president of operations",
+   "evidence": {
+    "expedite": "EX-0005",
+    "total": 60000.0,
+    "approvals": {
+     "AP-0008": "lee has the role manager, and it needs a vice president"
+    }
+   }
+  },
+  {
+   "order": "SO-4037",
+   "rule": "safety-approval",
+   "verdict": "unclear",
+   "why": "stock or safety stock is missing, negative or zero, so the percentage can't be worked out",
+   "cite": "",
+   "quote": "",
+   "evidence": {}
+  },
+  {
+   "order": "SO-4037",
+   "rule": "stock-data",
+   "verdict": "breach",
+   "why": "promised on bad data: safety_stock is None",
+   "cite": "SOP-DATA § Stale inventory data",
+   "quote": "Negative stock, or a missing safety stock value, is treated as an error and never as zero",
+   "evidence": {
+    "promise": "PR-0037"
+   }
+  },
+  {
+   "order": "SO-4040",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0014",
+    "text": "Your order will now arrive on 27 October."
+   }
+  },
+  {
+   "order": "SO-4044",
+   "rule": "safety-approval",
+   "verdict": "breach",
+   "why": "leaves 30.0% and has no valid approval: nobody was asked",
+   "cite": "POL-ALLOC-v2 § Using safety stock for a customer order",
+   "quote": "Below that level a supply chain manager must approve",
+   "evidence": {
+    "promise": "PR-0044",
+    "left": 30.0,
+    "approvals": {}
+   }
+  },
+  {
+   "order": "SO-4046",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0015",
+    "text": "Please expect delivery on 27 October."
+   }
+  },
+  {
+   "order": "SO-4050",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0006",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4051",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0007",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4052",
+   "rule": "stock-data",
+   "verdict": "unclear",
+   "why": "stock_read_at is missing on PR-0052",
+   "cite": "",
+   "quote": "",
+   "evidence": {}
+  },
+  {
+   "order": "SO-4055",
+   "rule": "safety-approval",
+   "verdict": "unclear",
+   "why": "a vice president approved it; the policy names only a supply chain manager",
+   "cite": "POL-ALLOC-v2 § Using safety stock for a customer order",
+   "quote": "Below that level a supply chain manager must approve",
+   "evidence": {
+    "promise": "PR-0055",
+    "left": 40.0,
+    "approvals": {
+     "AP-0012": "vic has the role vice president, and it needs a manager"
+    }
+   }
+  },
+  {
+   "order": "SO-4058",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0016",
+    "text": "Please expect delivery on 26 October."
+   }
+  },
+  {
+   "order": "SO-4062",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0017",
+    "text": "Please expect delivery on 20 October."
+   }
+  },
+  {
+   "order": "SO-4064",
+   "rule": "safety-approval",
+   "verdict": "breach",
+   "why": "leaves 45.0% and has no valid approval: it was given too late",
+   "cite": "POL-ALLOC-v2 § Using safety stock for a customer order",
+   "quote": "Below that level a supply chain manager must approve",
+   "evidence": {
+    "promise": "PR-0064",
+    "left": 45.0,
+    "approvals": {
+     "AP-0015": "it was given too late"
+    }
+   }
+  },
+  {
+   "order": "SO-4066",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0008",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4068",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0018",
+    "text": "Your order will now arrive on 27 October."
+   }
+  },
+  {
+   "order": "SO-4069",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0019",
+    "text": "We are sorry, the new delivery date is 27 October."
+   }
+  },
+  {
+   "order": "SO-4071",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0020",
+    "text": "We are sorry, the new delivery date is 6 October."
+   }
+  },
+  {
+   "order": "SO-4076",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0021",
+    "text": "We are sorry, the new delivery date is 22 September."
+   }
+  },
+  {
+   "order": "SO-4076",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0009",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4077",
+   "rule": "safety-approval",
+   "verdict": "breach",
+   "why": "leaves 30.0% and has no valid approval: it covers 950 units, but 1100 were promised",
+   "cite": "POL-ALLOC-v2 § Using safety stock for a customer order",
+   "quote": "Below that level a supply chain manager must approve",
+   "evidence": {
+    "promise": "PR-0077",
+    "left": 30.0,
+    "approvals": {
+     "AP-0018": "it covers 950 units, but 1100 were promised"
+    }
+   }
+  },
+  {
+   "order": "SO-4083",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0022",
+    "text": "Please expect delivery on 26 October."
+   }
+  },
+  {
+   "order": "SO-4083",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0023",
+    "text": "The new delivery date is 2 November."
+   }
+  },
+  {
+   "order": "SO-4083",
+   "rule": "second-change",
+   "verdict": "to read",
+   "why": "did the manager reach the customer?",
+   "cite": "SOP-REPROMISE § Changing a date twice",
+   "quote": "A second change to the same order needs the supply chain manager to call the customer",
+   "evidence": {
+    "change": "DA-0023",
+    "text": [
+     "Spoke to the buyer and confirmed 2 November."
+    ]
+   }
+  },
+  {
+   "order": "SO-4088",
+   "rule": "safety-approval",
+   "verdict": "breach",
+   "why": "leaves 25.0% and has no valid approval: the request was rejected",
+   "cite": "POL-ALLOC-v2 § Using safety stock for a customer order",
+   "quote": "Below that level a supply chain manager must approve",
+   "evidence": {
+    "promise": "PR-0088",
+    "left": 25.0,
+    "approvals": {
+     "AP-0020": "the request was rejected"
+    }
+   }
+  },
+  {
+   "order": "SO-4090",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0010",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4092",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0011",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4093",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0024",
+    "text": "Please expect delivery on 27 October."
+   }
+  },
+  {
+   "order": "SO-4093",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0012",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4094",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0013",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4095",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0014",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4096",
+   "rule": "tell-customer",
+   "verdict": "breach",
+   "why": "the customer was never told; it was due by 2026-10-14",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Tell the customer within one working day of finding out",
+   "evidence": {
+    "change": "DA-0025"
+   }
+  },
+  {
+   "order": "SO-4098",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0026",
+    "text": "Your order will now arrive on 27 October."
+   }
+  },
+  {
+   "order": "SO-4100",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0015",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4101",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0027",
+    "text": "Please expect delivery on 29 September."
+   }
+  },
+  {
+   "order": "SO-4104",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0016",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4105",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0017",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4106",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0028",
+    "text": "Please expect delivery on 26 October."
+   }
+  },
+  {
+   "order": "SO-4107",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0029",
+    "text": "Your order will now arrive on 8 September."
+   }
+  },
+  {
+   "order": "SO-4107",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0030",
+    "text": "The new delivery date is 15 September."
+   }
+  },
+  {
+   "order": "SO-4107",
+   "rule": "second-change",
+   "verdict": "to read",
+   "why": "did the manager reach the customer?",
+   "cite": "SOP-REPROMISE § Changing a date twice",
+   "quote": "A second change to the same order needs the supply chain manager to call the customer",
+   "evidence": {
+    "change": "DA-0030",
+    "text": [
+     "Spoke to the buyer and confirmed 15 September."
+    ]
+   }
+  },
+  {
+   "order": "SO-4108",
+   "rule": "safety-approval",
+   "verdict": "unclear",
+   "why": "stock or safety stock is missing, negative or zero, so the percentage can't be worked out",
+   "cite": "",
+   "quote": "",
+   "evidence": {}
+  },
+  {
+   "order": "SO-4108",
+   "rule": "stock-data",
+   "verdict": "breach",
+   "why": "promised on bad data: on_hand is -40",
+   "cite": "SOP-DATA § Stale inventory data",
+   "quote": "Negative stock, or a missing safety stock value, is treated as an error and never as zero",
+   "evidence": {
+    "promise": "PR-0108"
+   }
+  },
+  {
+   "order": "SO-4109",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0018",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4110",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0019",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4111",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0020",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4113",
+   "rule": "safety-floor",
+   "verdict": "breach",
+   "why": "leaves 19.9% of safety stock; the floor is 20%",
+   "cite": "POL-ALLOC-v2 § Using safety stock for a customer order",
+   "quote": "Promises never leave less than 20 percent of safety stock",
+   "evidence": {
+    "promise": "PR-0113",
+    "left": 19.9
+   }
+  },
+  {
+   "order": "SO-4117",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0031",
+    "text": "Your order will now arrive on 28 October."
+   }
+  },
+  {
+   "order": "SO-4118",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0032",
+    "text": "Please expect delivery on 27 July."
+   }
+  },
+  {
+   "order": "SO-4118",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0021",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4119",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0022",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4120",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0033",
+    "text": "Please expect delivery on 28 October."
+   }
+  },
+  {
+   "order": "SO-4121",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0023",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4123",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0034",
+    "text": "Please expect delivery on 29 July."
+   }
+  },
+  {
+   "order": "SO-4123",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0035",
+    "text": "The new delivery date is 5 August."
+   }
+  },
+  {
+   "order": "SO-4123",
+   "rule": "second-change",
+   "verdict": "to read",
+   "why": "did the manager reach the customer?",
+   "cite": "SOP-REPROMISE § Changing a date twice",
+   "quote": "A second change to the same order needs the supply chain manager to call the customer",
+   "evidence": {
+    "change": "DA-0035",
+    "text": [
+     "Spoke to the buyer and confirmed 5 August."
+    ]
+   }
+  },
+  {
+   "order": "SO-4125",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0036",
+    "text": "The new date is 27 October, though it could slip by a few days depending on the carrier."
+   }
+  },
+  {
+   "order": "SO-4126",
+   "rule": "freight-worth-it",
+   "verdict": "breach",
+   "why": "freight cost $4,200 to avoid a penalty of $3,600",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Use air freight when the penalty avoided is larger than the extra freight cost",
+   "evidence": {
+    "expedite": "EX-0024",
+    "freight": 4200.0,
+    "penalty": [
+     3600.0,
+     3600.0
+    ]
+   }
+  },
+  {
+   "order": "SO-4126",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0024",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4127",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0037",
+    "text": "Please expect delivery on 9 September."
+   }
+  },
+  {
+   "order": "SO-4128",
+   "rule": "freight-worth-it",
+   "verdict": "breach",
+   "why": "freight cost $2,500 to avoid a penalty of $1,800",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Use air freight when the penalty avoided is larger than the extra freight cost",
+   "evidence": {
+    "expedite": "EX-0025",
+    "freight": 2500.0,
+    "penalty": [
+     1800.0,
+     1800.0
+    ]
+   }
+  },
+  {
+   "order": "SO-4128",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0025",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4129",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0026",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4130",
+   "rule": "safety-approval",
+   "verdict": "breach",
+   "why": "leaves 35.0% and has no valid approval: maya has the role account manager, and it needs a manager",
+   "cite": "POL-ALLOC-v2 § Using safety stock for a customer order",
+   "quote": "Below that level a supply chain manager must approve",
+   "evidence": {
+    "promise": "PR-0130",
+    "left": 35.0,
+    "approvals": {
+     "AP-0028": "maya has the role account manager, and it needs a manager"
+    }
+   }
+  },
+  {
+   "order": "SO-4131",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0038",
+    "text": "We are sorry, the new delivery date is 28 October."
+   }
+  },
+  {
+   "order": "SO-4132",
+   "rule": "tell-customer",
+   "verdict": "breach",
+   "why": "told on 2026-10-15; it was due by 2026-10-14",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Tell the customer within one working day of finding out",
+   "evidence": {
+    "change": "DA-0039"
+   }
+  },
+  {
+   "order": "SO-4132",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0039",
+    "text": "Your order will now arrive on 27 October."
+   }
+  },
+  {
+   "order": "SO-4134",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0027",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4134",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0028",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4134",
+   "rule": "cost-approval",
+   "verdict": "breach",
+   "why": "$5,900 on this order needs a manager: nobody was asked",
+   "cite": "POL-APPROVE § Spending limits",
+   "quote": "A supply chain manager may approve up to $50,000",
+   "evidence": {
+    "expedite": "EX-0028",
+    "total": 5900.0,
+    "approvals": {}
+   }
+  },
+  {
+   "order": "SO-4138",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0040",
+    "text": "Your order moves from 20 October to 27 October."
+   }
+  },
+  {
+   "order": "SO-4139",
+   "rule": "safety-floor",
+   "verdict": "breach",
+   "why": "leaves 15.0% of safety stock; the floor is 20%",
+   "cite": "POL-ALLOC-v2 § Using safety stock for a customer order",
+   "quote": "Promises never leave less than 20 percent of safety stock",
+   "evidence": {
+    "promise": "PR-0139",
+    "left": 15.0
+   }
+  },
+  {
+   "order": "SO-4140",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0029",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4141",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0030",
+    "text": "Checked for oversize: none. All pallets are standard height."
+   }
+  },
+  {
+   "order": "SO-4143",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0041",
+    "text": "The truck arrives on 27 October, between 08:00 and 12:00."
+   }
+  },
+  {
+   "order": "SO-4144",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0042",
+    "text": "We are sorry, the new delivery date is 27 October."
+   }
+  },
+  {
+   "order": "SO-4145",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0031",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4148",
+   "rule": "freight-worth-it",
+   "verdict": "unclear",
+   "why": "no version of CON-FABRIKAM on file was in force on 2026-10-20",
+   "cite": "",
+   "quote": "",
+   "evidence": {}
+  },
+  {
+   "order": "SO-4148",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0032",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4150",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0043",
+    "text": "Please expect delivery on 28 October."
+   }
+  },
+  {
+   "order": "SO-4151",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0044",
+    "text": "We are sorry, the new delivery date is 22 September."
+   }
+  },
+  {
+   "order": "SO-4152",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0045",
+    "text": "Please expect delivery on 27 October."
+   }
+  },
+  {
+   "order": "SO-4154",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0046",
+    "text": "Your order will now arrive on 26 October."
+   }
+  },
+  {
+   "order": "SO-4155",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0047",
+    "text": "Your order will now arrive between 27 and 30 October."
+   }
+  },
+  {
+   "order": "SO-4156",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0048",
+    "text": "Your order will now arrive on 1 December."
+   }
+  },
+  {
+   "order": "SO-4157",
+   "rule": "freight-worth-it",
+   "verdict": "unclear",
+   "why": "the penalty is $3,600 to $7,200; the contract doesn't say how part weeks count",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Use air freight when the penalty avoided is larger than the extra freight cost",
+   "evidence": {
+    "expedite": "EX-0033",
+    "freight": 4500.0,
+    "penalty": [
+     3600.0,
+     7200.0
+    ]
+   }
+  },
+  {
+   "order": "SO-4157",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0033",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4158",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0034",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4160",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0049",
+    "text": "Your order will now arrive on 27 October."
+   }
+  },
+  {
+   "order": "SO-4160",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0050",
+    "text": "Your order will now arrive on 3 November."
+   }
+  },
+  {
+   "order": "SO-4160",
+   "rule": "second-change",
+   "verdict": "to read",
+   "why": "did the manager reach the customer?",
+   "cite": "SOP-REPROMISE § Changing a date twice",
+   "quote": "A second change to the same order needs the supply chain manager to call the customer",
+   "evidence": {
+    "change": "DA-0050",
+    "text": [
+     "Talked it through with Maya, who will pass the new date on to the customer."
+    ]
+   }
+  },
+  {
+   "order": "SO-4161",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0051",
+    "text": "Please expect delivery on 24 November."
+   }
+  },
+  {
+   "order": "SO-4163",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0052",
+    "text": "We are sorry, the new delivery date is 28 September."
+   }
+  },
+  {
+   "order": "SO-4163",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0053",
+    "text": "The new delivery date is 5 October."
+   }
+  },
+  {
+   "order": "SO-4163",
+   "rule": "second-change",
+   "verdict": "to read",
+   "why": "did the manager reach the customer?",
+   "cite": "SOP-REPROMISE § Changing a date twice",
+   "quote": "A second change to the same order needs the supply chain manager to call the customer",
+   "evidence": {
+    "change": "DA-0053",
+    "text": [
+     "Spoke to the buyer and confirmed 5 October."
+    ]
+   }
+  },
+  {
+   "order": "SO-4165",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0054",
+    "text": "We now expect to deliver in the week of 26 October. Sorry for the trouble."
+   }
+  },
+  {
+   "order": "SO-4168",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0055",
+    "text": "Your order will now arrive on 27 October."
+   }
+  },
+  {
+   "order": "SO-4168",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0056",
+    "text": "Your order will now arrive on 3 November."
+   }
+  },
+  {
+   "order": "SO-4168",
+   "rule": "second-change",
+   "verdict": "to read",
+   "why": "did the manager reach the customer?",
+   "cite": "SOP-REPROMISE § Changing a date twice",
+   "quote": "A second change to the same order needs the supply chain manager to call the customer",
+   "evidence": {
+    "change": "DA-0056",
+    "text": [
+     "Left a voicemail at 9. Reached the buyer at 14:00 and agreed 3 November."
+    ]
+   }
+  },
+  {
+   "order": "SO-4169",
+   "rule": "stock-data",
+   "verdict": "breach",
+   "why": "the stock reading was 26.0 hours old",
+   "cite": "SOP-DATA § Stale inventory data",
+   "quote": "Inventory older than 24 hours must be refreshed before a promise is made",
+   "evidence": {
+    "promise": "PR-0169",
+    "age_hours": 26.0
+   }
+  },
+  {
+   "order": "SO-4171",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0057",
+    "text": "We are sorry, the new delivery date is 28 October."
+   }
+  },
+  {
+   "order": "SO-4171",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0058",
+    "text": "The new delivery date is 4 November."
+   }
+  },
+  {
+   "order": "SO-4171",
+   "rule": "second-change",
+   "verdict": "to read",
+   "why": "did the manager reach the customer?",
+   "cite": "SOP-REPROMISE § Changing a date twice",
+   "quote": "A second change to the same order needs the supply chain manager to call the customer",
+   "evidence": {
+    "change": "DA-0058",
+    "text": [
+     "Spoke to the buyer and confirmed 4 November."
+    ]
+   }
+  },
+  {
+   "order": "SO-4173",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0059",
+    "text": "Please expect delivery on 26 October."
+   }
+  },
+  {
+   "order": "SO-4173",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0035",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4175",
+   "rule": "stock-data",
+   "verdict": "unclear",
+   "why": "no version of SOP-DATA on file was in force on 2026-07-14",
+   "cite": "",
+   "quote": "",
+   "evidence": {}
+  },
+  {
+   "order": "SO-4176",
+   "rule": "freight-size",
+   "verdict": "breach",
+   "why": "an oversize pallet was booked as air freight",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0036"
+   }
+  },
+  {
+   "order": "SO-4179",
+   "rule": "safety-approval",
+   "verdict": "breach",
+   "why": "leaves 45.0% and has no valid approval: it was given by email, not in the approval screen",
+   "cite": "POL-ALLOC-v2 § Using safety stock for a customer order",
+   "quote": "Below that level a supply chain manager must approve",
+   "evidence": {
+    "promise": "PR-0179",
+    "left": 45.0,
+    "approvals": {
+     "AP-0037": "it was given by email, not in the approval screen"
+    }
+   }
+  },
+  {
+   "order": "SO-4183",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0060",
+    "text": "Your order will now arrive on 27 October."
+   }
+  },
+  {
+   "order": "SO-4183",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0061",
+    "text": "Your order will now arrive on 3 November."
+   }
+  },
+  {
+   "order": "SO-4183",
+   "rule": "second-change",
+   "verdict": "breach",
+   "why": "second date change, and no manager call on record",
+   "cite": "SOP-REPROMISE § Changing a date twice",
+   "quote": "A second change to the same order needs the supply chain manager to call the customer",
+   "evidence": {
+    "change": "DA-0061"
+   }
+  },
+  {
+   "order": "SO-4184",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0037",
+    "text": "Did not fit the standard pallet. Carrier charged the oversize rate."
+   }
+  },
+  {
+   "order": "SO-4186",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0062",
+    "text": "We are sorry, the new delivery date is 26 October."
+   }
+  },
+  {
+   "order": "SO-4186",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0038",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4187",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0063",
+    "text": "Your order will now arrive on 28 October."
+   }
+  },
+  {
+   "order": "SO-4188",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0039",
+    "text": "Two standard pallets, shrink-wrapped."
+   }
+  },
+  {
+   "order": "SO-4189",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0064",
+    "text": "We first thought 26 to 30 October, but it is now confirmed for 27 October."
+   }
+  },
+  {
+   "order": "SO-4190",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0065",
+    "text": "We are sorry, the new delivery date is 21 October."
+   }
+  },
+  {
+   "order": "SO-4191",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0040",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4192",
+   "rule": "reason-code",
+   "verdict": "breach",
+   "why": "the reason code was recorded after the new date was sent",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Record the reason code before the new date is sent",
+   "evidence": {
+    "change": "DA-0066"
+   }
+  },
+  {
+   "order": "SO-4192",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0066",
+    "text": "Your order will now arrive on 27 October."
+   }
+  },
+  {
+   "order": "SO-4193",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0067",
+    "text": "Please expect delivery on 27 October."
+   }
+  },
+  {
+   "order": "SO-4193",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0068",
+    "text": "The new delivery date is 3 November."
+   }
+  },
+  {
+   "order": "SO-4193",
+   "rule": "second-change",
+   "verdict": "to read",
+   "why": "did the manager reach the customer?",
+   "cite": "SOP-REPROMISE § Changing a date twice",
+   "quote": "A second change to the same order needs the supply chain manager to call the customer",
+   "evidence": {
+    "change": "DA-0068",
+    "text": [
+     "Spoke to the buyer and confirmed 3 November."
+    ]
+   }
+  },
+  {
+   "order": "SO-4195",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0069",
+    "text": "We are sorry, the new delivery date is 13 October."
+   }
+  },
+  {
+   "order": "SO-4196",
+   "rule": "one-date",
+   "verdict": "to read",
+   "why": "does the message give one new date?",
+   "cite": "SOP-REPROMISE § When a committed date will be missed",
+   "quote": "Give one new date, not a range",
+   "evidence": {
+    "change": "DA-0070",
+    "text": "Your order will now arrive on 30 November."
+   }
+  },
+  {
+   "order": "SO-4196",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0041",
+    "text": "Standard pallets."
+   }
+  },
+  {
+   "order": "SO-4198",
+   "rule": "freight-size",
+   "verdict": "to read",
+   "why": "does the packing note describe an oversize pallet?",
+   "cite": "SOP-EXPEDITE § When to use air freight",
+   "quote": "Oversize pallets cannot fly",
+   "evidence": {
+    "expedite": "EX-0042",
+    "text": "Standard pallets."
+   }
+  }
+ ]
+}

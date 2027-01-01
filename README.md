@@ -10,6 +10,7 @@ What it takes to turn a small AI app into one that many people can rely on: sign
 | 2. `ai-system-design-simulator.html` | Change the settings and see where a slow request spends its time |
 | 3. `Policy Desk walkthrough (narrated).html` | The working example, and the stages that built it |
 | 4. [`policy-desk-production`](policy-desk-production/README.md) | The working example itself |
+| 5. [`audit-mesh`](audit-mesh/README.md) | In progress: checks past order promises against the same policies |
 
 GitHub shows the code of an `.html` file, not the page. To see the pages:
 

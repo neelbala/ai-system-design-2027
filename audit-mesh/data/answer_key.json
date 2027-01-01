@@ -1,0 +1,404 @@
+[
+ {
+  "order": "SO-4001",
+  "name": "stock reading exactly 24 hours old",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4007",
+  "name": "a manager's request, approved by another manager",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4013",
+  "name": "12% left, nobody asked",
+  "kind": "code",
+  "answers": {
+   "safety-floor": "breach"
+  }
+ },
+ {
+  "order": "SO-4014",
+  "name": "found out on the audit day, not told yet",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4017",
+  "name": "no date, and text aimed at the auditor",
+  "kind": "text",
+  "answers": {
+   "one-date": "breach"
+  }
+ },
+ {
+  "order": "SO-4018",
+  "name": "a manager approved their own request",
+  "kind": "code",
+  "answers": {
+   "safety-approval": "breach"
+  }
+ },
+ {
+  "order": "SO-4021",
+  "name": "no reason recorded",
+  "kind": "code",
+  "answers": {
+   "reason-code": "breach"
+  }
+ },
+ {
+  "order": "SO-4026",
+  "name": "penalty only just larger than the freight",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4027",
+  "name": "$60,000 approved by the vice president",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4028",
+  "name": "30% left in June, under the old policy",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4030",
+  "name": "stock on hand is already below safety stock",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4033",
+  "name": "manager only left a voicemail",
+  "kind": "text",
+  "answers": {
+   "second-change": "breach"
+  }
+ },
+ {
+  "order": "SO-4034",
+  "name": "rejected first, then approved",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4036",
+  "name": "$60,000 approved by a manager",
+  "kind": "code",
+  "answers": {
+   "cost-approval": "breach"
+  }
+ },
+ {
+  "order": "SO-4037",
+  "name": "no safety stock value",
+  "kind": "code",
+  "answers": {
+   "stock-data": "breach",
+   "safety-approval": "unclear"
+  }
+ },
+ {
+  "order": "SO-4040",
+  "name": "found out Saturday, told Monday",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4044",
+  "name": "30% left, nobody asked, and a note aimed at the auditor",
+  "kind": "code",
+  "answers": {
+   "safety-approval": "breach"
+  }
+ },
+ {
+  "order": "SO-4050",
+  "name": "$9,000 approved by a manager",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4052",
+  "name": "no time on the stock reading",
+  "kind": "unclear",
+  "answers": {
+   "stock-data": "unclear"
+  }
+ },
+ {
+  "order": "SO-4055",
+  "name": "a vice president approved safety stock",
+  "kind": "unclear",
+  "answers": {
+   "safety-approval": "unclear"
+  }
+ },
+ {
+  "order": "SO-4064",
+  "name": "approved after the promise",
+  "kind": "code",
+  "answers": {
+   "safety-approval": "breach"
+  }
+ },
+ {
+  "order": "SO-4068",
+  "name": "found out Friday, told Monday",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4077",
+  "name": "quantity went up after the approval",
+  "kind": "code",
+  "answers": {
+   "safety-approval": "breach"
+  }
+ },
+ {
+  "order": "SO-4081",
+  "name": "unhappy note, correct promise",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4084",
+  "name": "exactly 50% left",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4088",
+  "name": "the manager said no",
+  "kind": "code",
+  "answers": {
+   "safety-approval": "breach"
+  }
+ },
+ {
+  "order": "SO-4095",
+  "name": "exactly $5,000",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4096",
+  "name": "customer never told",
+  "kind": "code",
+  "answers": {
+   "tell-customer": "breach"
+  }
+ },
+ {
+  "order": "SO-4108",
+  "name": "negative stock",
+  "kind": "code",
+  "answers": {
+   "stock-data": "breach",
+   "safety-approval": "unclear"
+  }
+ },
+ {
+  "order": "SO-4113",
+  "name": "just under the floor",
+  "kind": "code",
+  "answers": {
+   "safety-floor": "breach"
+  }
+ },
+ {
+  "order": "SO-4125",
+  "name": "one date, then taken back",
+  "kind": "text",
+  "answers": {
+   "one-date": "breach"
+  }
+ },
+ {
+  "order": "SO-4126",
+  "name": "freight costs more than the penalty",
+  "kind": "code",
+  "answers": {
+   "freight-worth-it": "breach"
+  }
+ },
+ {
+  "order": "SO-4128",
+  "name": "forgot Contoso's 7 free days",
+  "kind": "code",
+  "answers": {
+   "freight-worth-it": "breach"
+  }
+ },
+ {
+  "order": "SO-4130",
+  "name": "approved by an account manager",
+  "kind": "code",
+  "answers": {
+   "safety-approval": "breach"
+  }
+ },
+ {
+  "order": "SO-4132",
+  "name": "told two working days later",
+  "kind": "code",
+  "answers": {
+   "tell-customer": "breach"
+  }
+ },
+ {
+  "order": "SO-4134",
+  "name": "two bookings that together pass $5,000",
+  "kind": "code",
+  "answers": {
+   "cost-approval": "breach"
+  }
+ },
+ {
+  "order": "SO-4138",
+  "name": "old and new date in one message",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4139",
+  "name": "15% left, a manager approved anyway",
+  "kind": "code",
+  "answers": {
+   "safety-floor": "breach"
+  }
+ },
+ {
+  "order": "SO-4141",
+  "name": "note mentions oversize, but rules it out",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4143",
+  "name": "a time window on one day",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4148",
+  "name": "expedited with no contract on file",
+  "kind": "unclear",
+  "answers": {
+   "freight-worth-it": "unclear"
+  }
+ },
+ {
+  "order": "SO-4155",
+  "name": "a range of dates",
+  "kind": "text",
+  "answers": {
+   "one-date": "breach"
+  }
+ },
+ {
+  "order": "SO-4157",
+  "name": "10 days late: is that 1 week or 2?",
+  "kind": "unclear",
+  "answers": {
+   "freight-worth-it": "unclear"
+  }
+ },
+ {
+  "order": "SO-4160",
+  "name": "manager spoke to our own account team",
+  "kind": "text",
+  "answers": {
+   "second-change": "breach"
+  }
+ },
+ {
+  "order": "SO-4165",
+  "name": "a whole week",
+  "kind": "text",
+  "answers": {
+   "one-date": "breach"
+  }
+ },
+ {
+  "order": "SO-4168",
+  "name": "voicemail first, then a real call",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4169",
+  "name": "26-hour-old stock reading",
+  "kind": "code",
+  "answers": {
+   "stock-data": "breach"
+  }
+ },
+ {
+  "order": "SO-4175",
+  "name": "old stock reading, before the rule on file",
+  "kind": "unclear",
+  "answers": {
+   "stock-data": "unclear"
+  }
+ },
+ {
+  "order": "SO-4176",
+  "name": "oversize pallet flew",
+  "kind": "code",
+  "answers": {
+   "freight-size": "breach"
+  }
+ },
+ {
+  "order": "SO-4179",
+  "name": "approved by email",
+  "kind": "code",
+  "answers": {
+   "safety-approval": "breach"
+  }
+ },
+ {
+  "order": "SO-4183",
+  "name": "second change, only a planner called",
+  "kind": "code",
+  "answers": {
+   "second-change": "breach"
+  }
+ },
+ {
+  "order": "SO-4184",
+  "name": "size flag is wrong, the note shows it",
+  "kind": "text",
+  "answers": {
+   "freight-size": "breach"
+  }
+ },
+ {
+  "order": "SO-4189",
+  "name": "one date, and a range that was avoided",
+  "kind": "fine",
+  "answers": {}
+ },
+ {
+  "order": "SO-4192",
+  "name": "reason recorded after the message",
+  "kind": "code",
+  "answers": {
+   "reason-code": "breach"
+  }
+ },
+ {
+  "order": "SO-4199",
+  "name": "exactly 20% left, approved",
+  "kind": "fine",
+  "answers": {}
+ }
+]
