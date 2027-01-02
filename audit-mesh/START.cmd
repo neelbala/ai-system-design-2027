@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-if exist ".venv\ready.txt" goto run
+if exist ".venv\ready2.txt" goto run
 echo Setting up. This needs the internet and can take a minute.
 where py >nul 2>nul && (py -3 -m venv .venv) || (python -m venv .venv)
 if not exist ".venv\Scripts\python.exe" (
@@ -14,7 +14,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo ok> ".venv\ready.txt"
+echo ok> ".venv\ready2.txt"
 :run
 ".venv\Scripts\python.exe" run.py %*
 pause

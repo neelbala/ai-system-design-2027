@@ -14,6 +14,7 @@ from .rules import Finding
 
 sys.path.append(str(Path(__file__).resolve().parents[2] / "policy-desk-production"))
 from desk.api_call import MODELS, explain, price      # noqa: E402  model names and prices live in one place
+from desk import audit                                # noqa: E402, F401  used by cases.py
 
 LIMIT = 0.25            # dollars for one run. Calls stop when it is reached
 LONGEST_REPLY = 4000    # tokens, thinking included

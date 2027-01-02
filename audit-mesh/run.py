@@ -4,6 +4,7 @@ python run.py              asks what to run
 python run.py code         step 2: rules in code only
 python run.py keywords     step 3 without AI, for comparison
 python run.py claude       step 3 with Claude. Uses your Console API key and costs a few cents
+python run.py review       step 5: decide which findings become tickets
 Add --all to list every finding.
 """
 import json, sys
@@ -58,9 +59,13 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     choice = next((a for a in sys.argv[1:] if not a.startswith("--")), None)
     if choice is None:
-        print("1  Rules in code only\n2  Code + keywords, no AI\n3  Code + Claude (your Console API key, a few cents)")
-        choice = {"1": "code", "2": "keywords", "3": "claude"}.get(input("Choose 1, 2 or 3: ").strip())
-    if choice not in ("code", "keywords", "claude"): sys.exit("Choose code, keywords or claude.")
+        print("1  Rules in code only\n2  Code + keywords, no AI\n3  Code + Claude (your Console API key, a few cents)\n4  Review findings and file tickets")
+        choice = {"1": "code", "2": "keywords", "3": "claude", "4": "review"}.get(input("Choose 1, 2, 3 or 4: ").strip())
+    if choice == "review":
+        try: import review
+        except ImportError as e: sys.exit(f"A package is missing ({e.name}). Use START.cmd, or run: pip install -r requirements.txt")
+        return review.main()
+    if choice not in ("code", "keywords", "claude"): sys.exit("Choose code, keywords, claude or review.")
     everything = "--all" in sys.argv; brain = None
     if choice == "claude":
         from desk.api_call import get_key
