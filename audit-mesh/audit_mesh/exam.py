@@ -17,3 +17,24 @@ def mark(findings: list[Finding], key: list[dict]) -> dict:
         "missed_but_waiting_to_be_read": show(missed & got["to read"]),
         "missed_silently": show((missed - got["to read"] - got["unclear"]) | (unsure - got["unclear"] - got["breach"])),
     }
+
+
+def mark_fresh(cases: list[dict], answers: list[dict]) -> dict:
+    """Marks single texts. Expected answers are followed, broken or unclear."""
+    pairs = [(c, a["verdict"]) for c, a in zip(cases, answers, strict=True)]
+    pick = lambda want, got: [{"name": c["name"], "text": c["text"]} for c, v in pairs if c["expect"] in want and v in got]
+    return {"texts": len(pairs), "breaches": sum(c["expect"] == "broken" for c, _ in pairs), "found": len(pick(["broken"], ["broken"])),
+            "false_alarms": pick(["followed", "unclear"], ["broken"]), "missed_silently": pick(["broken", "unclear"], ["followed"]),
+            "sent_to_a_person": sum(v == "unclear" for _, v in pairs), "right": sum(c["expect"] == v for c, v in pairs)}
+
+
+# Set before Claude was first run, so the result can't move the line.
+TARGETS = {"missed_silently": 1, "false_alarms": 3, "extra_for_a_person": 8}
+
+
+def verdict(m: dict, fresh: dict, failed: int) -> str:
+    """Both sets together. Missing a breach silently is the worst outcome, so it has the tightest limit."""
+    if failed: return f"INCOMPLETE: {failed} texts couldn't be read, so this run doesn't count"
+    totals = {"missed_silently": len(m["missed_silently"]) + len(fresh["missed_silently"]), "false_alarms": len(m["false_alarms"]) + len(fresh["false_alarms"]), "extra_for_a_person": len(m["unclear_extra"])}
+    over = [f"{k.replace('_', ' ')} {v}, limit {TARGETS[k]}" for k, v in totals.items() if v > TARGETS[k]]
+    return "NOT GOOD ENOUGH: " + "; ".join(over) if over else "GOOD ENOUGH for step 3"
